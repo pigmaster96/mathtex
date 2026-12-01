@@ -2135,11 +2135,34 @@ We want to show
 Let inductive $A$ be arbitrary and suppose that $A\subseteq\omega$. We just need to show
 $\omega\subseteq A$. Letting arbitrary $x\in\omega$, it follows by definition that since $A$ is inductive, $x\in A$.
 \end{proof}
+\noindent\textbf{Intuition} (Proof by induction):
+Suppose we want to prove that for every natural number $n$, the statement $\_\_n\_\_$ holds. 
+By forming the set
+\begin{equation*}
+\{n\in\omega\mid\_\_n\_\_\}
+\end{equation*}
+and showing that it is inductive, the proof is complete.
+\begin{theorem}
+Every natural number except 0 is the successor of some natural number.
+\end{theorem}
+\begin{proof}
+We want to show
+\begin{equation*}
+\forall n\in\omega(n=0\lor\exists m\in\omega(n=m^+))
+\end{equation*}
+We show that the set 
+\begin{equation*}
+A=\{n\in\omega\mid n=0\lor\exists m\in\omega(n=m^+)\}
+\end{equation*}
+is inductive. It is apparent that $\emptyset=0\in A$. Let arbitrary $x\in A$.
+Since $x\in\omega$ and $\omega$ is inductive, $x^+\in\omega$, and by definition
+$x^+\in A$. So $A$ is inductive.\\
+\indent To see why the initial statement is true, let arbitrary $n\in\omega$. Since by induction $\omega=A$, we have $n\in A$, where 
+by definition then the desired result follows.
+\end{proof}
+\newpage
 
-
-
-
-
+\section{Peano's Postulates}
 
 
 
