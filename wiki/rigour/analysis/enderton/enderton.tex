@@ -2163,10 +2163,42 @@ by definition then the desired result follows.
 \newpage
 
 \section{Peano's Postulates}
+\begin{definition}
+For a function $S$ and a set $A$ where $A\subseteq\text{dom}(S)$, 
+$A$ is said to be \textbf{closed} under $S$ iff whenever $x\in A$, then $S(x)\in A$;
+\begin{equation*}
+\forall x\in A(S(x)\in A)
+\end{equation*}
+\end{definition}
+\begin{definition}
+A \textbf{Peano system} is the triple $\langle N,S,e\rangle$ consisting of a set $N$, a function $S:N\to N$, and a member $e\in N$
+such that
+\begin{enumerate}
+\item $e\notin\text{ran}(S)$
+\item $S$ is one-to-one:
+\begin{equation*}
+\forall y\in N\exists!x(xSy)
+\end{equation*}
+\item Any subset $A$ of $N$ that contains $e$ and is closed under $S$ equals $N$ itself:
+\begin{equation*}
+\forall A((A\subseteq N\land e\in A\land\forall a\in A(S(a)\in A))\to A=N)
+\end{equation*}
+\end{enumerate}
+\end{definition}
+\begin{definition}
+We define $\sigma:\omega\to\omega$ as the set where
+\begin{equation*}
+\forall x(x\in\sigma\leftrightarrow\exists a\in\omega(x=\langle a,a^+\rangle))
+\end{equation*}
+\end{definition}
+\begin{proof}(domain/range/functionality) First the domain bound dom$(\sigma)=\omega$.
+Let arbitrary $x\in\text{dom}(\sigma)$. Then there exists $y$ such that $\langle x,y\rangle\in\sigma$. By definition there exists
+$a\in\omega$ such that $x=a$. Let arbitrary $x\in $
 
 
 
 
+\end{proof}
 
 
 
