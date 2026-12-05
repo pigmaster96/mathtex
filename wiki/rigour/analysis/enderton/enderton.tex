@@ -2191,20 +2191,43 @@ We define $\sigma:\omega\to\omega$ as the set where
 \forall x(x\in\sigma\leftrightarrow\exists a\in\omega(x=\langle a,a^+\rangle))
 \end{equation*}
 \end{definition}
+\noindent Where $\omega\times\omega$ is a bounding set.
 \begin{proof}(domain/range/functionality) First the domain bound dom$(\sigma)=\omega$.
 Let arbitrary $x\in\text{dom}(\sigma)$. Then there exists $y$ such that $\langle x,y\rangle\in\sigma$. By definition there exists
-$a\in\omega$ such that $x=a$. Let arbitrary $x\in $
+$a\in\omega$ such that $x=a$ so $x\in\omega$. Let arbitrary $x\in\omega$.
+By the pairing and union axioms we know $x^+$ exists. By definition $\langle x,x^+\rangle\in\sigma$. So $x\in\text{dom}(\sigma)$.\\
+\indent Next the range bound ran$(\sigma)\subseteq\omega$. Let arbitrary $y\in\text{ran}(\sigma)$.
+There then exists $x$ such that $\langle x,y\rangle\in\sigma$. By definition there exists $a\in\omega$ such
+that $y=a^+$. Since $\omega$ is inductive and $a\in\omega$, we also have $a^+\in\omega$. So $y\in\omega$.\\
+\indent Finally functionality. Let arbitrary $x\in\text{dom}(\sigma)$. There exists $y$ such that $\langle x,y\rangle\in\sigma$. By definition there exists $a\in\omega$ such that 
+$\langle x,y\rangle=\langle a,a^+\rangle$. Let $y'$ be arbitrary such that $\langle x,y'\rangle\in\sigma$. There then exists $b\in\omega$
+such that $\langle x,y'\rangle=\langle b,b^+\rangle$.
+We have $a=x=b$. So $y=a^+=b^+=y'$.
+\end{proof}
+\begin{definition}
+A set $A$ is said to be a \textbf{transitive set} iff every member of a member of $A$ is itself a member of $A$:
+\begin{equation*}
+\forall a\in A(\forall x\in a(x\in A))
+\end{equation*}
+\end{definition}
+\noindent(next page)\newpage
+\begin{lemma}
+The set $A$ is transitive iff
+\begin{enumerate}
+\item$\bigcup A\subseteq A$
+\item$\forall a\in A(a\subseteq A)$
+\item$A\subseteq\mathscr P(A)$
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Suppose $A$ is transitive. Let arbitrary $x\in\bigcup A$. By definition there then exists $a\in A$ such that $x\in a$.
+Since $A$ is transitive it follows that $x\in A$. Next suppose $\bigcup A\subseteq A$. Let $a\in A$ and $x\in a$ be arbitrary. By definition $x\in\bigcup A$, so it follows that $x\in A$.\\
+\indent(2) Suppose $A$ is transitive.
 
 
 
 
 \end{proof}
-
-
-
-
-
-
 
 
 
