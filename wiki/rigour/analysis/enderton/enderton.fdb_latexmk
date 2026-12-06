@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796509713.8861 "enderton.tex" "enderton.pdf" "enderton" 1796509714.60169 0
+["pdflatex"] 1796593462.5525 "enderton.tex" "enderton.pdf" "enderton" 1796593463.31442 0
   "/etc/texmf/web2c/texmf.cnf" 1767433088.34546 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -95,9 +95,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1741904018 41538 c016915c1d51223b6dbbfe27341748a8 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1767433103 5467255 9a64d1b40e0b893fc5588ecce9d8accf ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1767433139 3348620 54815ecd3cfca19d87f06e16fc1eb500 ""
-  "enderton.aux" 1796509714.53761 4790 ec5dcdf0b291e96d75583d90dc8c25a4 "pdflatex"
-  "enderton.tex" 1796509713.7336 135184 451de76d49758585dd0dc6f9601270e2 ""
-  "enderton.toc" 1796509714.54161 2766 92fe2a90f6552abcfbb9b2d36c2b4719 "pdflatex"
+  "enderton.aux" 1796593463.243 4790 ec5dcdf0b291e96d75583d90dc8c25a4 "pdflatex"
+  "enderton.tex" 1796593461.82297 135984 505023b52991ff1f073fec2a6da7624b ""
+  "enderton.toc" 1796593463.243 2766 92fe2a90f6552abcfbb9b2d36c2b4719 "pdflatex"
   "images/1.png" 1780608090.77392 23015 473518263cc1cb8353fb71e8bae27843 ""
   (generated)
   "enderton.aux"
