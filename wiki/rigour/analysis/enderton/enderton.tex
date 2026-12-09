@@ -2177,7 +2177,7 @@ such that
 \item $e\notin\text{ran}(S)$
 \item $S$ is one-to-one:
 \begin{equation*}
-\forall y\in N\exists!x(xSy)
+\forall y\in\text{ran}(S)\exists!x(xSy)
 \end{equation*}
 \item Any subset $A$ of $N$ that contains $e$ and is closed under $S$ equals $N$ itself:
 \begin{equation*}
@@ -2230,21 +2230,61 @@ We have $a\subseteq A$ and therefore $x\in A$. So $A$ is a transitive set.\\
 Next suppose $A\subseteq\mathscr P(A)$. Let arbitrary $a\in A$ and then $x\in a$.
 We then have $a\in\mathscr P(A)$ and by definition $a\subseteq A$. It follows that $x\in A$, so $A$ is a transitive set.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{omega_transitive_set_lemma_1}
 \begin{equation*}
 \forall A\forall B\left(\bigcup(A\cup B)=\bigcup A\cup\bigcup B\right)
 \end{equation*}
 \end{lemma}
 \begin{proof}
-
+Let $A$ and $B$ be arbitrary. First suppose arbitrary $x\in\bigcup(A\cup B)$. 
+There then exists $C\in A\cup B$ such that $x\in C$. Either $C\in A$ or $C\in B$, so either $x\in\bigcup A$ or $x\in\bigcup B$.
+So $x\in\bigcup A\cup\bigcup B$.\\
+\indent Next suppose $x\in\bigcup A\cup\bigcup B$. In the first case $x\in\bigcup A$, so there exists $a\in A$ such that $x\in a$. So $a\in A\cup B$ and $x\in\bigcup(A\cup B)$. In the 
+other case $x\in\bigcup B$, similarly there then exists $b\in B$ such that $x\in b$. So $b\in A\cup B$ and $x\in\bigcup(A\cup B)$.
 \end{proof}
+\begin{lemma}\label{omega_transitive_set_lemma_2}
+\begin{equation*}
+\forall A\left(\bigcup\{A\}=A\right)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let $A$ be arbitrary. First let arbitrary $x\in\bigcup\{A\}$.
+Then there exists $C\in\{A\}$ such that $x\in C$. By definition $C=A$, so $x\in A$. Next let arbitrary $x\in A$. Since by definition $A\in\{A\}$, $x\in\bigcup\{A\}$.
+\end{proof}
+\noindent(next page)\newpage
 \begin{lemma}
 For a transitive set $a$,
 \begin{equation*}
 \bigcup(a^+)=a
 \end{equation*}
 \end{lemma}
+\begin{proof}
+We have
+\begin{align*}
+\bigcup(a^+)&=\bigcup(a\cup\{a\})&\\
+&=\bigcup a\cup\bigcup\{a\}&(\text{lemma }\ref{omega_transitive_set_lemma_1})\\
+&=\bigcup a\cup a&(\text{lemma }\ref{omega_transitive_set_lemma_2})\\
+&=a&
+\end{align*}
+Where the last step follows from $\bigcup a\subseteq a$ since $a$ is a transitive set.
+\end{proof}
+\begin{lemma}
+Every natural number is a transitive set.
+\end{lemma}
+\begin{proof}
+The set
+\begin{equation*}
+D=\{x\in\omega\mid x\text{ is a transitive set}\}
+\end{equation*}
+exists by separation. It suffices to show that $D$ is inductive.\\
+\indent It is vacuously true that $\emptyset$ is a transitive set, and since $\omega$ is inductive $\emptyset\in\omega$, so $\emptyset\in D$. 
+Next let arbitrary $g\in D$, which by definition means $g\in\omega$ and $g$ is a transitive set. 
+Since $\omega$ is inductive we have $g^+\in\omega$. Since $g$ is a transitive set, by the previous lemma we have $\bigcup(g^+)=g$, where $g\subseteq g\cup\{g\}=g^+$. 
+So $\bigcup(g^+)\subseteq g^+$, meaning $g^+$ is a transitive set. $D$ is inductive, which by the induction priniple means $D=\omega$, and that every natural number is therefore a transitive set.
+\end{proof}
+\begin{theorem}
 
+\end{theorem}
 
 
 
