@@ -2252,7 +2252,7 @@ Let $A$ be arbitrary. First let arbitrary $x\in\bigcup\{A\}$.
 Then there exists $C\in\{A\}$ such that $x\in C$. By definition $C=A$, so $x\in A$. Next let arbitrary $x\in A$. Since by definition $A\in\{A\}$, $x\in\bigcup\{A\}$.
 \end{proof}
 \noindent(next page)\newpage
-\begin{lemma}
+\begin{lemma}\label{union_transitive_set}
 For a transitive set $a$,
 \begin{equation*}
 \bigcup(a^+)=a
@@ -2280,16 +2280,39 @@ exists by separation. It suffices to show that $D$ is inductive.\\
 \indent It is vacuously true that $\emptyset$ is a transitive set, and since $\omega$ is inductive $\emptyset\in\omega$, so $\emptyset\in D$. 
 Next let arbitrary $g\in D$, which by definition means $g\in\omega$ and $g$ is a transitive set. 
 Since $\omega$ is inductive we have $g^+\in\omega$. Since $g$ is a transitive set, by the previous lemma we have $\bigcup(g^+)=g$, where $g\subseteq g\cup\{g\}=g^+$. 
-So $\bigcup(g^+)\subseteq g^+$, meaning $g^+$ is a transitive set. $D$ is inductive, which by the induction priniple means $D=\omega$, and that every natural number is therefore a transitive set.
+So $\bigcup(g^+)\subseteq g^+$, meaning $g^+$ is a transitive set. $D$ is inductive, which by the induction principle means $D=\omega$, and that every natural number is therefore a transitive set.
 \end{proof}
 \begin{theorem}
-
+$\langle\omega,\sigma,0\rangle$ is a peano system.
 \end{theorem}
+\begin{proof}
+First we need to show $0\notin\text{ran}(\sigma)$. Suppose for contradiction that this were true. 
+Then there exists $a\in\omega$ such that $\emptyset=0=a^+=a\cup\{a\}$, where then
+$a\in a\cup\{a\}=\emptyset$ is a contradiction.\\
+\indent Next we need to show $\sigma$ is one-to-one. Letting arbitrary $y\in\text{ran}(\sigma)$, there exists $x$ such that $\langle x,y\rangle\in\sigma$ so $y=x^+$. Let $x'$ be arbitrary such
+that $\langle x',y\rangle\in\sigma$. Then $y=(x')^+$ and $x^+=(x')^+$. So we have
+$\bigcup(x^+)=\bigcup((x')^+)$. $x,x'\in\text{dom}(\sigma)=\omega$ so they are natural and are transitive sets by the previous lemma. By lemma \ref{union_transitive_set} we have
+$x=\bigcup(x^+)=\bigcup((x')^+)=x'$.\\
+\indent Finally, let $A$ be arbitrary. Suppose $A\subseteq\omega$, $0\in A$, and that $\forall a\in A(\sigma(a)\in A)$. Letting arbitrary $a\in A$, we have $a^+=\sigma(a)\in A$. 
+So $A$ is an inductive subset of $\omega$, and it follows by the induction principle that $A=\omega$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{theorem}
+$\omega$ is a transitive set.
+\end{theorem}
+\begin{proof}
+We will show $\forall x\in\omega(x\subseteq\omega)$, which is equivalent. The set
+\begin{equation*}
+D=\{x\in\omega\mid x\subseteq\omega\} 
+\end{equation*}
+exists by separation. It suffices to show that $D$ is inductive.\\
+\indent $\emptyset\in\omega$ since $\omega$ is inductive. It is vacuously true that $\emptyset\subseteq\omega$, so $\emptyset\in D$.\\
+\indent Next let arbitrary $a\in D$. It follows that $a\in\omega$ and $a\subseteq\omega$. Since $\omega$ is inductive, $a^+\in\omega$.
+Since $a\in\omega$ we also have $\{a\}\subseteq\omega$. It follows that $a^+=a\cup\{a\}\subseteq\omega$. So by definition $a^+\in D$. By the induction principle $D=\omega$.
+\end{proof}
+\newpage
 
-
-
-
-
+\section{Recursion on $\omega$}
 
 
 

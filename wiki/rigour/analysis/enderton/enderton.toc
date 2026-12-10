@@ -35,3 +35,4 @@
 \contentsline {chapter}{\numberline {3}Natural Numbers}{60}{}%
 \contentsline {section}{\numberline {3.1}Inductive sets}{60}{}%
 \contentsline {section}{\numberline {3.2}Peano's Postulates}{63}{}%
+\contentsline {section}{\numberline {3.3}Recursion on $\omega $}{67}{}%
