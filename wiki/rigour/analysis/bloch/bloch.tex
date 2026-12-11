@@ -4040,12 +4040,24 @@ By lemma \ref{ded_3} we then have $A\odot B\geq D_0$ and therefore $A\odot B\in\
 \end{equation*}
 \end{lemma}
 \begin{proof}
+Let arbitrary $A,B,C\in\mathbb R_{\geq0}$. Let arbitrary $x\in(A\odot B)\odot C$.
+Then by definition there exists $d\in A\odot B$ and $c\in C$ such that $x=dc$. Then there also exists $a\in A$ and $b\in B$ such that $d=ab$. So $x=dc=(ab)c=a(bc)$ by associativity on the rationals.
+By definition $bc\in B\odot C$, where by the previous lemma $B\odot C\in\mathbb R_{\geq0}$.
+So again by definition we have $a(bc)\in A\odot(B\odot C)$. So $x\in A\odot(B\odot C)$.\\
+\indent The opposite direction is similar. Let arbitrary $x\in A\odot(B\odot C)$.
+Then by definition there exists $a\in A$ and $d\in(B\odot C)$ such that $x=ad$. Then there also exists $b\in B$ and $c\in C$ such that $d=bc$. So $x=ad=a(bc)=(ab)c$ 
+by associativity on the rationals. 
+By definition $ab\in A\odot B$, where by the previous lemma $A\odot B\in\mathbb R_{\geq0}$.
+So again by definition we have $(ab)c\in(A\odot B)\odot C$. So $x\in(A\odot B)\odot C$.
+\end{proof}
+\begin{lemma}
 
+\end{lemma}
+\begin{proof}
 
 \end{proof}
-
-
-
+\noindent(next page)
+\newpage
 \begin{proof}(8)
 We want to show
 \begin{equation*}
