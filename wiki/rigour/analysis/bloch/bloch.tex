@@ -2908,7 +2908,7 @@ Let arbitrary $x\in\mathbb Z$ and $y\in\mathbb Z^*$. We have
 [\langle 0,1\rangle]=\bar0<[\langle x,y\rangle]\leftrightarrow((0<x\land 0<y)\lor(0>x\land 0>y))\leftrightarrow0<xy\qedhere
 \end{equation*}
 \end{proof}
-\begin{theorem}
+\begin{theorem}\label{Q_more_properties}
 Let $x,y,z,w\in\mathbb Q$.
 \begin{enumerate}
 \item $-1<0<1$
@@ -4051,13 +4051,35 @@ By definition $ab\in A\odot B$, where by the previous lemma $A\odot B\in\mathbb 
 So again by definition we have $(ab)c\in(A\odot B)\odot C$. So $x\in(A\odot B)\odot C$.
 \end{proof}
 \begin{lemma}
-
+\begin{equation*}
+\forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}(A\odot B=B\odot A)
+\end{equation*}
 \end{lemma}
 \begin{proof}
-
+Let arbitrary $A,B\in\mathbb R_{\geq0}$. Let arbitrary $x\in A\odot B$. By definition there exists $a\in A$ and $b\in B$ such that $x=ab=ba$ by rational commutativity. 
+By definition $ba\in B\odot A$, so $x\in B\odot A$.\\
+\indent Let arbitrary $x\in B\odot A$. By definition there exists $a\in A$ and $b\in B$ such that $x=ba=ab$ by rational commutativity. 
+By definition $ab\in A\odot B$, so $x\in A\odot B$.
 \end{proof}
 \noindent(next page)
 \newpage
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R_{\geq0}(A\odot D_0=D_0)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A\in\mathbb R_{\geq0}$. Let arbitrary $x\in A\odot D_0$.
+Then there exists $a\in A$ and $b\in D_0$ such that $x=ab$. By definition $b>0$. since $A\in\mathbb R_{\geq0}$, by definition $A\geq D_0$ and, by lemma \ref{ded_3}, $a>0$. So $x=ab>0$ and 
+by definition $x\in D_0$.\\
+\indent Next let arbitrary $x\in D_0$.
+By definition $x>0$. $A$ is a dedekind cut and is nonempty. So there exists $a\in A$ where, as justified previously, $a>0$. We have
+\begin{equation*}
+x=x\cdot1=x(aa^{-1})=a(xa^{-1})
+\end{equation*}
+Since $a>0$, by theorem \ref{Q_more_properties} we have $a^{-1}>0$. So $xa^{-1}>0$ and $xa^{-1}\in D_0$.
+So by definition $x=a(xa^{-1})\in A\odot D_0$.
+\end{proof}
 \begin{proof}(8)
 We want to show
 \begin{equation*}
@@ -4067,6 +4089,9 @@ We want to show
 
 
 \end{proof}
+
+
+
 
 
 
