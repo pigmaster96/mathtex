@@ -4023,7 +4023,7 @@ A\overset{(3)}{=}A+D_0&\overset{(4)}{=}A+(C+(-C))\overset{(1)}{=}(A+C)+(-C)=(B+C
 \end{align*}
 Contradicting $A\neq B$. So $B+C\subsetneq A+C$ and $A+C<B+C$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_1}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}(A\odot B\in\mathbb R_{\geq0})
 \end{equation*}
@@ -4034,7 +4034,7 @@ by lemma \ref{ded_3}, $\forall a\in A(a>0)$ and $\forall b\in B(b>0)$.
 Let arbitrary $c\in A\odot B$. By definition there exists $a\in A$ and $b\in B$ such that $c=ab$. We have $a,b>0$ so $c=ab>0$. 
 By lemma \ref{ded_3} we then have $A\odot B\geq D_0$ and therefore $A\odot B\in\mathbb R_{\geq0}$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_2}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}\forall C\in\mathbb R_{\geq0}((A\odot B)\odot C=A\odot(B\odot C))
 \end{equation*}
@@ -4098,6 +4098,13 @@ We want to show
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((AB)C=A(BC))
 \end{equation*}
+Let arbitrary $A,B,C\in\mathbb R$. We have 8 cases.\\
+\indent Case 1: $A\geq D_0\land B\geq D_0\land C\geq D_0$. By definition we have $AB=A\odot B$, where by lemma \ref{R_cdot_lemma_1} we have $A\odot B\geq D_0$. 
+So again by definition $(AB)C=(AB)\odot C=(A\odot B)\odot C$.
+By lemma \ref{R_cdot_lemma_2} we have $(A\odot B)\odot C=A\odot(B\odot C)$.
+By lemma \ref{R_cdot_lemma_1} $B\odot C\geq D_0$. So $A\odot(B\odot C)=A(B\odot C)=A(BC)$.\\
+\indent Case 2:
+
 
 
 
