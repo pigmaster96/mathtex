@@ -4080,6 +4080,19 @@ x=x\cdot1=x(aa^{-1})=a(xa^{-1})
 Since $a>0$, by theorem \ref{Q_more_properties} we have $a^{-1}>0$. So $xa^{-1}>0$ and $xa^{-1}\in D_0$.
 So by definition $x=a(xa^{-1})\in A\odot D_0$.
 \end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}((A>D_0\land B>D_0)\to A\odot B>D_0)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A,B\in\mathbb R_{\geq0}$ and suppose $A,B>D_0$. By definition we have $A,B\subsetneq D_0$. Let arbitrary $x\in A\odot B$. By definition there exists $a\in A$ and $b\in B$ such that
+$x=ab$. We have $a,b\in D_0$ and therefore $a,b>0$. So $x=ab>0$ and by definition $x\in D_0$. So $A\odot B\subseteq D_0$.\\
+\indent Since $A,B>D_0$ by \ref{ded_3} there exists $a'\in\mathbb Q-A$ and 
+$b'\in\mathbb Q-B$ where $a',b'>0$. We have $a'b'>0$ so by definition $a'b'\in D_0$.
+Letting arbitrary $a\in A$ and $b\in B$, by lemma \ref{ded_1} we have $a'<a$ and $b'<b$, then
+$a'b'<a'b$ and $a'b<ab$, so by transitivity $a'b'<ab$ so $a'b'\neq ab$ and $a'b'\notin A\odot B$.  We conclude $A\odot B\neq D_0$ and $A\odot B\subsetneq D_0$. By definition $A\odot B>D_0$.
+\end{proof}
 \begin{proof}(8)
 We want to show
 \begin{equation*}
