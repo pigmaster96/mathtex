@@ -3938,8 +3938,8 @@ $y=B=-(\operatorname{rec}(-A))=-(\operatorname{rec}(-A'))=B'=y'$.
 \item Precisely one of $A<B$ or $A=B$ or $A>B$ holds\quad(Trichotomy Law)
 \item If $A<B$ and $B<C$, then $A<C$\quad(Transitive Law)
 \item If $A<B$ then $A+C<B+C$\quad(Addition Law for Order)
-\item$(AB)C=A(BC)$\quad(Associative Law for Multiplication)
 \item$AB=BA$\quad(Commutative Law for Multiplication)
+\item$(AB)C=A(BC)$\quad(Associative Law for Multiplication)
 \item$A\cdot D_1=A$\quad(Identity Law for Multiplication)
 \item If $A\neq D_0$, then $AA^{-1}=D_1$\quad(Inverses Law for Multiplication)
 \item$A(B+C)=AB+AC$\quad(Distributive Law)
@@ -4050,7 +4050,7 @@ by associativity on the rationals.
 By definition $ab\in A\odot B$, where by the previous lemma $A\odot B\in\mathbb R_{\geq0}$.
 So again by definition we have $(ab)c\in(A\odot B)\odot C$. So $x\in(A\odot B)\odot C$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_3}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}(A\odot B=B\odot A)
 \end{equation*}
@@ -4063,7 +4063,7 @@ By definition $ab\in A\odot B$, so $x\in A\odot B$.
 \end{proof}
 \noindent(next page)
 \newpage
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_4}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}(A\odot D_0=D_0)
 \end{equation*}
@@ -4093,7 +4093,90 @@ $b'\in\mathbb Q-B$ where $a',b'>0$. We have $a'b'>0$ so by definition $a'b'\in D
 Letting arbitrary $a\in A$ and $b\in B$, by lemma \ref{ded_1} we have $a'<a$ and $b'<b$, then
 $a'b'<a'b$ and $a'b<ab$, so by transitivity $a'b'<ab$ so $a'b'\neq ab$ and $a'b'\notin A\odot B$.  We conclude $A\odot B\neq D_0$ and $A\odot B\subsetneq D_0$. By definition $A\odot B>D_0$.
 \end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R(A\geq B\leftrightarrow(A>B\lor A=B))
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A,B\in\mathbb R$. Suppose $A\geq B$. By definition $A\subseteq B$. First suppose $A=B$, in this case there is nothing more to prove. Suppose $A\neq B$, then $A\subsetneq B$ and by 
+definition $A>B$.\\
+\indent Next suppose $A>B\lor A=B$. In the case where $A>B$, by definition $A\subsetneq B$, which implies $A\subseteq B$ and $A\geq B$. In the case where $A=B$ this also implies $A\subseteq B$ and
+$A\geq B$.
+\end{proof}
+\noindent(next page)
+\newpage
 \begin{proof}(8)
+We want to show
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R(AB=BA)
+\end{equation*}
+By trichotomy and the previous lemma we have 4 cases.\\
+\indent Case 1: $A\geq D_0\land B\geq D_0$. Then 
+\begin{equation*}
+AB=A\odot B\overset{\ref{R_cdot_lemma_3}}{=}B\odot A=BA
+\end{equation*}
+\indent Case 2: $A<D_0\land B\geq D_0$. Then by lemma \ref{ded_3} $(-A)\geq D_0$. So
+\begin{equation*}
+AB=-((-A)\odot B)\overset{\ref{R_cdot_lemma_3}}{=}-(B\odot(-A))=BA
+\end{equation*}
+\indent Case 3: $A\geq D_0\land B<D_0$. Then by lemma \ref{ded_3} $(-B)\geq D_0$. So
+\begin{equation*}
+AB=-(A\odot(-B))\overset{\ref{R_cdot_lemma_3}}{=}-((-B)\odot A)=BA
+\end{equation*}
+\indent Case 4: $A<D_0\land B<D_0$. Then by lemma \ref{ded_3} $(-A),(-B)\geq D_0$. So
+\begin{equation*}
+AB=(-A)\odot(-B)\overset{\ref{R_cdot_lemma_3}}{=}(-B)\odot(-A)=BA\qedhere
+\end{equation*}
+\end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R(-(-A)=A)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+This follows from the previous parts:
+\begin{align*}
+-(-A)&\overset{(3)}{=}-(-A)+D_0\overset{(4,2)}{=}-(-A)+((-A)+A)\overset{(1)}{=}(-(-A)+(-A))+A\\
+&\overset{(2,4)}{=}D_0+A\overset{(2,3)}{=}A\qedhere
+\end{align*}
+\end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R(A>D_0\to-A<D_0)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A\in\mathbb R$ and suppose $A>D_0$. By the previous parts we have 
+\begin{equation*}
+-A\overset{(3,2)}{=}D_0+(-A)\overset{(7)}{<}A+(-A)\overset{(4)}{=}D_0\qedhere
+\end{equation*}
+\end{proof}
+\begin{lemma}\label{neg_0}
+\begin{equation*}
+-D_0=D_0
+\end{equation*}
+\end{lemma}
+\begin{proof}
+This follows from the previous parts:
+\begin{equation*}
+-D_0\overset{(3)}{=}(-D_0)+D_0\overset{(2,4)}{=}D_0\qedhere
+\end{equation*}
+\end{proof}
+\noindent(next page)
+\newpage
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R(A\cdot D_0=D_0)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A\in\mathbb R$. Trichotomy gives us two cases.\\
+\indent Case 1: $A\geq D_0$. Then $A\cdot D_0=A\odot D_0\overset{\ref{R_cdot_lemma_4}}{=}D_0$\\
+\indent Case 2: $A<D_0$. Then $A\cdot D_0=-((-A)\odot D_0)\overset{\ref{R_cdot_lemma_4}}{=}-D_0
+\overset{\ref{neg_0}}{=}D_0$.
+\end{proof}
+\begin{proof}(9)
 We want to show
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((AB)C=A(BC))
@@ -4109,6 +4192,8 @@ By lemma \ref{R_cdot_lemma_1} $B\odot C\geq D_0$. So $A\odot(B\odot C)=A(B\odot 
 
 
 \end{proof}
+
+
 
 
 
