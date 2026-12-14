@@ -3940,11 +3940,11 @@ $y=B=-(\operatorname{rec}(-A))=-(\operatorname{rec}(-A'))=B'=y'$.
 \item If $A<B$ then $A+C<B+C$\quad(Addition Law for Order)
 \item$AB=BA$\quad(Commutative Law for Multiplication)
 \item$(AB)C=A(BC)$\quad(Associative Law for Multiplication)
+\item $D_0<D_1$\quad(Non-Triviality)
 \item$A\cdot D_1=A$\quad(Identity Law for Multiplication)
 \item If $A\neq D_0$, then $AA^{-1}=D_1$\quad(Inverses Law for Multiplication)
 \item$A(B+C)=AB+AC$\quad(Distributive Law)
 \item If $A<B$ and $C>D_0$, then $AC<BC$\quad(Multiplication Law for Order)
-\item $D_0<D_1$\quad(Non-Triviality)
 \end{enumerate}
 \end{theorem}
 \begin{proof}(1)
@@ -4080,7 +4080,7 @@ x=x\cdot1=x(aa^{-1})=a(xa^{-1})
 Since $a>0$, by theorem \ref{Q_more_properties} we have $a^{-1}>0$. So $xa^{-1}>0$ and $xa^{-1}\in D_0$.
 So by definition $x=a(xa^{-1})\in A\odot D_0$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_5}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}((A>D_0\land B>D_0)\to A\odot B>D_0)
 \end{equation*}
@@ -4093,7 +4093,7 @@ $b'\in\mathbb Q-B$ where $a',b'>0$. We have $a'b'>0$ so by definition $a'b'\in D
 Letting arbitrary $a\in A$ and $b\in B$, by lemma \ref{ded_1} we have $a'<a$ and $b'<b$, then
 $a'b'<a'b$ and $a'b<ab$, so by transitivity $a'b'<ab$ so $a'b'\neq ab$ and $a'b'\notin A\odot B$.  We conclude $A\odot B\neq D_0$ and $A\odot B\subsetneq D_0$. By definition $A\odot B>D_0$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_6}
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R(A\geq B\leftrightarrow(A>B\lor A=B))
 \end{equation*}
@@ -4129,7 +4129,7 @@ AB=-(A\odot(-B))\overset{\ref{R_cdot_lemma_3}}{=}-((-B)\odot A)=BA
 AB=(-A)\odot(-B)\overset{\ref{R_cdot_lemma_3}}{=}(-B)\odot(-A)=BA\qedhere
 \end{equation*}
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_7}
 \begin{equation*}
 \forall A\in\mathbb R(-(-A)=A)
 \end{equation*}
@@ -4141,7 +4141,7 @@ This follows from the previous parts:
 &\overset{(2,4)}{=}D_0+A\overset{(2,3)}{=}A\qedhere
 \end{align*}
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_cdot_lemma_8}
 \begin{equation*}
 \forall A\in\mathbb R(A>D_0\to-A<D_0)
 \end{equation*}
@@ -4165,7 +4165,7 @@ This follows from the previous parts:
 \end{proof}
 \noindent(next page)
 \newpage
-\begin{lemma}
+\begin{lemma}\label{R_0_lemma}
 \begin{equation*}
 \forall A\in\mathbb R(A\cdot D_0=D_0)
 \end{equation*}
@@ -4186,12 +4186,122 @@ Let arbitrary $A,B,C\in\mathbb R$. We have 8 cases.\\
 So again by definition $(AB)C=(AB)\odot C=(A\odot B)\odot C$.
 By lemma \ref{R_cdot_lemma_2} we have $(A\odot B)\odot C=A\odot(B\odot C)$.
 By lemma \ref{R_cdot_lemma_1} $B\odot C\geq D_0$. So $A\odot(B\odot C)=A(B\odot C)=A(BC)$.\\
-\indent Case 2:
+\indent Case 2: $A\geq D_0\land B\geq D_0\land C<D_0$. By lemma \ref{ded_5} $-C>D_0$.
+By lemma \ref{R_cdot_lemma_1} $B\odot(-C)\geq D_0$. We have two subcases:\\
+\indent Case 2a: $B\odot(-C)=D_0$. By definition $BC=-(B\odot(-C))$. So $BC=-D_0=D_0$ by lemma \ref{neg_0}. We know by definition and by lemma \ref{R_cdot_lemma_1} that $AB=A\odot B\geq D_0$. 
+We have
+\begin{equation*}
+(AB)C=-((A\odot B)\odot(-C))=-(A\odot(B\odot(-C)))=-(A\odot D_0)\overset{\ref{R_cdot_lemma_4}}{=}
+-D_0=D_0
+\end{equation*}
+Similarly we have
+\begin{equation*}
+A(BC)=AD_0\overset{\ref{R_0_lemma}}{=}D_0
+\end{equation*}
+So $(AB)C=A(BC)$.\\
+\indent Case 2b: $B\odot(-C)>D_0$. By lemma \ref{R_cdot_lemma_8}, $BC=-(B\odot(-C))<D_0$. We have
+\begin{align*}
+A(BC)&=-(A\odot(-(BC)))=-(A\odot(-(-(B\odot(-C)))))\\
+&\overset{\ref{R_cdot_lemma_7}}{=}-(A\odot(B\odot(-C)))=-((A\odot B)\odot(-C))=(AB)C
+\end{align*}
+\indent Case 3: $A\geq D_0\land B<D_0\land C\geq D_0$. By definition we have
+$AB=-(A\odot(-B))$ and $BC=-((-B)\odot C)$. We have 2 cases:\\
+\indent Case 3a: $A=D_0\lor C=D_0$. If $A=D_0$, then $A(BC)=D_0(BC)=D_0$ by theorem \ref{R_0_lemma}.
+We also have $(AB)C=(D_0B)C=D_0C=D_0$. So $(AB)C=A(BC)$. If $C=D_0$ then similarly 
+$A(BC)=A(BD_0)=AD_0=D_0$ and $(AB)C=(AB)D_0=D_0$. So $(AB)C=A(BC)$.\\
+\indent Case 3b: $A\neq D_0\land C\neq D_0$. Then $A,C>D_0$. By lemma \ref{ded_5} $-B>D_0$. By lemmas \ref{R_cdot_lemma_5} and \ref{R_cdot_lemma_8} we have $AB=-(A\odot(-B))<D_0$ and 
+$BC=-((-B)\odot C)<D_0$. By definition
+\begin{equation*}
+(AB)C=-((-(AB))\odot C)\overset{\ref{R_cdot_lemma_7}}{=}-((A\odot(-B))\odot C)\overset{\ref{R_cdot_lemma_2}}{=}-(A\odot((-B)\odot C))
+\end{equation*}
+and
+\begin{equation*}
+A(BC)=-(A\odot(-(BC)))\overset{\ref{R_cdot_lemma_7}}{=}-(A\odot((-B)\odot C))
+\end{equation*}
+So $(AB)C=A(BC)$.\\
+(next page)\newpage
+\indent Case 4: $A<D_0\land B\geq D_0\land C\geq D_0$. We have
+\begin{equation*}
+(AB)C\overset{(8)}{=}C(BA)\overset{\text{Case 2}}{=}(CB)A\overset{(8)}{=}A(BC)
+\end{equation*}
+This works since proving case 2 was equivalent to proving
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B\geq D_0\land C<D_0)\to(AB)C=A(BC))
+\end{equation*}
+\indent Case 5: $A\geq D_0\land B<D_0\land C<D_0$. We have two cases.\\
+\indent Case 5a: $A=D_0$. Then $(AB)C=(D_0B)C=D_0C=D_0$ and $A(BC)=D_0(BC)=D_0$. So $(AB)C=A(BC)$.\\
+\indent Case 5b: $A>D_0$. Then by lemmas \ref{ded_5}, \ref{R_cdot_lemma_5}, and \ref{R_cdot_lemma_8} $AB=-(A\odot(-B))<D_0$ and $BC=(-B)\odot(-C)>D_0$.
+We then have
+\begin{align*}
+(AB)C&=(-(AB))\odot(-C)\overset{\ref{R_cdot_lemma_7}}{=}(A\odot(-B))\odot(-C)\\
+&\overset{\ref{R_cdot_lemma_2}}{=}A\odot((-B)\odot(-C))=A\odot(BC)=A(BC)
+\end{align*}
+\indent Case 6: $A<D_0\land B<D_0\land C\geq D_0$. We have
+\begin{equation*}
+(AB)C\overset{(8)}{=}C(BA)\overset{\text{Case 5}}{=}(CB)A\overset{(8)}{=}A(BC)
+\end{equation*}
+since proving case 5 was equivalent to proving
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B<D_0\land C<D_0)\to(AB)C=A(BC))
+\end{equation*}
+\indent Case 7: $A<D_0\land B\geq D_0\land C<D_0$. We have two cases.\\
+\indent Case 7a: $B=D_0$. Then $(AB)C=(AD_0)C=D_0C=D_0$ and $A(BC)=A(D_0C)=AD_0=D_0$. So $(AB)C=A(BC)$.\\
+\indent Case 7b: $B>D_0$. Then by lemmas \ref{ded_5}, \ref{R_cdot_lemma_5}, and \ref{R_cdot_lemma_8} $AB=-((-A)\odot B)<D_0$ and $BC=-(B\odot(-C))<D_0$. We have
+\begin{equation*}
+(AB)C=(-(AB))\odot(-C)\overset{\ref{R_cdot_lemma_7}}{=}((-A)\odot B)\odot(-C)\overset{\ref{R_cdot_lemma_2}}{=}(-A)\odot(B\odot(-C))
+\end{equation*}
+and
+\begin{equation*}
+A(BC)=(-A)\odot(-(BC))\overset{\ref{R_cdot_lemma_7}}{=}(-A)\odot(B\odot(-C))
+\end{equation*}
+so $(AB)C=A(BC)$.\\
+\indent Case 8: $A<D_0\land B<D_0\land C<D_0$. By lemmas \ref{ded_5} and \ref{R_cdot_lemma_5} we have $AB=(-A)\odot(-B)>D_0$ and $BC=(-B)\odot(-C)>D_0$
+\begin{align*}
+(AB)C&=((-A)\odot(-B))C=-(((-A)\odot(-B))\odot(-C))\\
+&\overset{\ref{R_cdot_lemma_2}}{=}-((-A)\odot((-B)\odot(-C)))=-((-A)\odot(BC))=A(BC)\qedhere
+\end{align*}
+\end{proof}
+\noindent(next page)\newpage
+\begin{proof}(10)
+We want to show $D_0<D_1$. Let arbitrary $x\in D_1$. It follows by definition that $x>1$. Since $1>0$ by transitivity we have $x>0$ and by definition $x\in D_0$. So $D_1\subseteq D_0$. 
+By definition $1\notin D_1$ and $1\in D_0$, so $D_1\neq D_0$ and $D_1\subsetneq D_0$. So by definition $D_0<D_1$.
+\end{proof}
+\begin{proof}(11)
+We want to show
+\begin{equation*}
+\forall A\in\mathbb R(A\cdot D_1=A)
+\end{equation*}
+Let arbitrary $A\in\mathbb R$. By trichotomy we have two cases:\\
+\indent Case 1: $A\geq D_0$. Let arbitrary $x\in A\cdot D_1$. By the previous lemma $D_1>D_0$, so 
+$A\cdot D_1=A\odot D_1$. There exists $a\in A$ and $b\in D_1$ such that $x=ab$. By definition 
+$b>1$, so $ab>a$. Since $A$ is a dedekind cut we have $x=ab\in A$. Next let arbitrary $x\in A$.
+Since $A$ is a dedekind cut there exists $a\in A$ such that $a<x$. Since $A\subseteq D_0$, $x,a>0$ and $a^{-1}>0$. We then have $xa^{-1}>aa^{-1}=1$ and by definition $xa^{-1}\in D_1$. So
+\begin{equation*}
+x=1\cdot x=(aa^{-1})x=a(xa^{-1})
+\end{equation*}
+so by definition $x\in A\odot D_1$.\\
+\indent Case 2: $A<D_0$. By definition $A\cdot D_1=-((-A)\odot D_1)$. 
+By lemma \ref{ded_5}, $-A>D_0$. So by case 1, which proved
+\begin{equation*}
+\forall A\in\mathbb R(A\geq D_0\to A\cdot D_1=A)
+\end{equation*}
+we have $(-A)\cdot D_1=(-A)\odot D_1=-A$, and
+\begin{equation*}
+A\cdot D_1=-((-A)\odot D_1)=-(-A)\overset{\ref{R_cdot_lemma_7}}{=}A\qedhere
+\end{equation*}
+\end{proof}
+\begin{proof}(12)
+We want to show
+\begin{equation*}
+\forall A\in\mathbb R(A\neq D_0\to AA^{-1}=D_1)
+\end{equation*}
+
 
 
 
 
 \end{proof}
+
 
 
 
