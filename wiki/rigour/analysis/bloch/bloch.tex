@@ -4290,17 +4290,62 @@ we have $(-A)\cdot D_1=(-A)\odot D_1=-A$, and
 A\cdot D_1=-((-A)\odot D_1)=-(-A)\overset{\ref{R_cdot_lemma_7}}{=}A\qedhere
 \end{equation*}
 \end{proof}
+\begin{lemma}
+\begin{equation*}
+\operatorname{ran}(\operatorname{rec})\subseteq\mathbb R_{>0}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $y\in\text{ran(rec)}$. There then exists $x$ where $\langle x,y\rangle\in\text{rec}$.
+By definition we have 
+\begin{equation*}
+\forall z\left(z\in y\leftrightarrow\left[z\in\mathbb Q\land z>0\land\exists c\in\mathbb Q-x\left(\frac{1}{z}<c\right)\right]\right)
+\end{equation*}
+Let arbitrary $z\in y$. By definition $z>0$ so $z\in D_0$ and $y\subseteq D_0$.\\
+\indent We know $x\in\text{dom(rec)}=\mathbb R_{>0}$. So by definition $x>D_0$. Since $x$ is a dedekind cut it is nonempty, so there exists $a\in x$. Since $x>D_0$ we have $a\in D_0$ and
+$a>0$. Then $a^{-1}>0$ and $a^{-1}\in D_0$. Let arbitrary $c\in\mathbb Q-x$. It follows by 
+lemma \ref{ded_1} that $c<a$. So $c<a=(a^{-1})^{-1}=\frac{1}{a^{-1}}$. By trichotomy we have
+$\neg(\frac{1}{a^{-1}}<c)$. So $a^{-1}\notin y$ and $y\subsetneq D_0$. By definition then $y>D_0$ and $y\in\mathbb R_{>0}$.
+\end{proof}
+\noindent(next page)
+\newpage
 \begin{proof}(12)
 We want to show
 \begin{equation*}
 \forall A\in\mathbb R(A\neq D_0\to AA^{-1}=D_1)
 \end{equation*}
+Let arbitrary $A\in\mathbb R$ and suppose $A\neq D_0$. By trichotomy we have two cases.\\
+\indent Case 1: $A>D_0$. By definition $A^{-1}=\text{rec}(A)>D_0$. So $AA^{-1}=A\odot A^{-1}$.
+First let arbitrary $x\in AA^{-1}=A\odot A^{-1}$. By definition there exists $a\in A$ and $a'\in A^{-1}$ such that $x=aa'$. By definition 
+\begin{equation*}
+\forall z\left(z\in\text{rec}(A)\leftrightarrow\left[z\in\mathbb Q\land z>0\land\exists c\in\mathbb Q-A\left(\frac{1}{z}<c\right)\right]\right)
+\end{equation*}
+Since $a'\in A^{-1}=\text{rec}(A)$, so there exists $c\in\mathbb Q-A$ such that $\frac{1}{a'}<c$.
+Since $A$ is a dedekind cut, by lemma \ref{ded_1} $c<a$. So by transitivity 
+$\frac{1}{a'}<a$ and $1<aa'=x$. So $x\in D_1$.\\
+\indent Next let arbitrary $x\in D_1$. Then by definition $x>1$. Since $A>D_0$, by lemma \ref{ded_3} there exists $q\in\mathbb Q-A$ such that $q>0$. By theorem \ref{ded_6} part 2 there 
+then exists $r\in A$ and $s\in\mathbb Q-A$ such that $s>0$, $x>\frac{r}{s}$, and $s<g$ for some $g\in\mathbb Q-A$. Since $s>0$ we have $s^{-1}>0$. We also have $\frac{1}{s^{-1}}=(s^{-1})^{-1}<g$.
+So by definition $s^{-1}\in\text{rec}(A)=A^{-1}$. By definition $rs^{-1}\in A\odot A^{-1}=AA^{-1}$.
+We have $x>\frac{r}{s}=rs^{-1}$; since $AA^{-1}$ is real it is a dedekind cut, so $x\in AA^{-1}$.\\
+\indent Case 2: $A<D_0$. By lemma \ref{ded_5} $-A>D_0$. By the previous lemma $\text{rec}(-A)>D_0$.
+By definition and by lemma \ref{R_cdot_lemma_8}, $A^{-1}=-(\text{rec}(-A))<D_0$.
+By definition and by lemma \ref{R_cdot_lemma_7}, $AA^{-1}=(-A)\odot(-(A^{-1}))=(-A)\odot\text{rec}(-A)$. Proving case 1 amounted to showing
+\begin{equation*}
+\forall A\in\mathbb R((A\neq D_0\land A>D_0)\to AA^{-1}=D_1)
+\end{equation*}
+So by the first case, since $-A>D_0$, $(-A)(-A)^{-1}=D_1$. We also have $(-A)^{-1}=\text{rec}(-A)>D_0$ by definition and by the previous lemma. So
+\begin{equation*}
+D_1=(-A)(-A)^{-1}=(-A)\odot\text{rec}(-A)=AA^{-1}\qedhere
+\end{equation*}
+\end{proof}
+\begin{lemma}
 
-
-
+\end{lemma}
+\begin{proof}
 
 
 \end{proof}
+
 
 
 
