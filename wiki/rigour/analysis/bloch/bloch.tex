@@ -4338,16 +4338,108 @@ So by the first case, since $-A>D_0$, $(-A)(-A)^{-1}=D_1$. We also have $(-A)^{-
 D_1=(-A)(-A)^{-1}=(-A)\odot\text{rec}(-A)=AA^{-1}\qedhere
 \end{equation*}
 \end{proof}
-\begin{lemma}
-
+\begin{lemma}\label{R_distributivity_1}
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R((-A)B=-(AB))
+\end{equation*}
 \end{lemma}
 \begin{proof}
+Let arbitrary $A,B\in\mathbb R$. We have 3 cases.\\
+\indent Case 1: $A=D_0$. We have 
+\begin{equation*}
+(-A)B=(-D_0)B\overset{\ref{neg_0}}{=}D_0B\overset{\ref{R_0_lemma}}{=}D_0 
+\end{equation*}
+and 
+\begin{equation*}
+-(AB)=-(D_0B)\overset{\ref{R_0_lemma}}{=}-D_0\overset{\ref{neg_0}}{=}D_0
+\end{equation*}
+So $(-A)B=-(AB)$.\\
+(next page)\newpage
+\indent Case 2: $A>D_0$. Then by lemma \ref{R_cdot_lemma_8}, $-A<D_0$. We have two subcases. First suppose $B\geq D_0$. Then
+\begin{equation*}
+(-A)B=-((-(-A))\odot B)\overset{\ref{R_cdot_lemma_7}}{=}-(A\odot B)=-(AB)
+\end{equation*}
+Next suppose $B<D_0$. By definition $AB=-(A\odot(-B))$. We have 
+\begin{equation*}
+(-A)B=(-(-A))\odot(-B)\overset{\ref{R_cdot_lemma_7}}{=}A\odot(-B)
+\end{equation*}
+and
+\begin{equation*}
+-(AB)=-(-(A\odot(-B)))\overset{\ref{R_cdot_lemma_7}}{=}A\odot(-B)
+\end{equation*}
+So $(-A)B=-(AB)$.\\
+\indent Case 3: $A<D_0$. Then by lemma \ref{ded_5}, $-A>D_0$. Again we have two subcases.
+First suppose $B\geq D_0$. By definition $AB=-((-A)\odot B)$. We have $(-A)B=(-A)\odot B$ and
+\begin{equation*}
+-(AB)=-(-((-A)\odot B))\overset{\ref{R_cdot_lemma_7}}{=}(-A)\odot B
+\end{equation*}
+So $(-A)B=-(AB)$. Next suppose $B<D_0$. Then
+\begin{equation*}
+(-A)B=-((-A)\odot(-B))=-(AB)\qedhere
+\end{equation*}
+\end{proof}
+\begin{corollary}
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R((-A)(-B)=AB)
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Let arbitrary $A,B\in\mathbb R$. We have
+\begin{equation*}
+(-A)(-B)\overset{\ref{R_distributivity_1}}{=}-(A(-B))\overset{(8),\,\ref{R_distributivity_1}}{=}-(-(AB))
+\overset{\ref{R_cdot_lemma_7}}{=}AB\qedhere
+\end{equation*}
+\end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}(A+B\in\mathbb R_{\geq0})
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A,B\in\mathbb R_{\geq0}$. Then by definition $A,B\geq D_0$. We have two cases.\\
+\indent Case 1: $A=D_0$. Then $A+B=D_0+B\overset{(2,3)}{=}B\geq D_0$.\\
+\indent Case 2: $A\neq D_0$. Then since $A\geq D_0$ we have $A>D_0$. So
+\begin{equation*}
+A+B\overset{(7)}{>}D_0+B\overset{(2,3)}{=}B\geq D_0
+\end{equation*}
+Where either $B>D_0$ or $B=D_0$ implies $A+B>D_0$; the former by transitivity. Both cases imply 
+$A+B\geq D_0$ and therefore $A+B\in\mathbb R_{\geq0}$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}\forall C\in\mathbb R_{\geq0}(A\odot(B+C)=(A\odot B)+(A\odot C))
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A,B,C\in\mathbb R_{\geq0}$. By the previous lemma $B+C\geq D_0$. 
+Let $x$ be arbitrary and suppose that $x\in A\odot(B+C)$. By definition there exists $a\in A$ and $d\in B+C$ such that $x=ad$. By definition there exists $b\in B$ and $c\in C$ such
+that $d=b+c$. Then $x=a(b+c)=ab+ac$ by rational distributivity.
+By definition $ab\in A\odot B$, $ac\in A\odot C$, and then $ab+ac\in(A\odot B)+(A\odot C)$. So $x\in(A\odot B)+(A\odot C)$.\\
+\indent Next let arbitrary $x\in(A\odot B)+(A\odot C)$. By definition there exists $d\in A\odot B$ 
+and $d'\in A\odot C$ such that $x=d+d'$. By definition there exists $a\in A$ and $b\in B$ such that $d=ab$, and there exists $a'\in A$ and $c\in C$ such that $d'=a'c$.
+So $x=d+d'=ab+a'c$. By rational trichotomy we have three cases.\\
+\indent Case 1: $a=a'$. Then $x=ab+a'c=ab+ac=a(b+c)$ by rational distributivity. We have $b+c\in B+C\in\mathbb R_{\geq0}$, so by definition $x=a(b+c)\in A\odot(B+C)$.\\
+\indent Case 2: $a<a'$. Since $A$ is a dedekind cut and $a\in A$, there exists $a_0\in A$ such that $a_0<a$. We know $B,C\in\mathbb R_{\geq0}$, so $B,C\subseteq D_0$ and $b,c\in D_0$ meaning 
+$b,c>0$. 
+We have $b+c>0$, so $a_0(b+c)<a(b+c)$. Since $c>0$, $ac<a'c$, and so $ab+ac<ab+a'c$.
+By definition $a_0(b+c)\in A\odot(B+C)$, which is a dedekind cut. Therefore since 
+$a_0(b+c)<a(b+c)=ab+ac<ab+a'c$, it follows by definition that $ab+a'c\in A\odot(B+C)$. So $x\in A\odot(B+C)$.\\
+\indent Case 3: $a'<a$. Since $A$ is a dedekind cut and $a'\in A$, there exists $a_0\in A$ such that $a_0<a'$.
+We have $a_0(b+c)<a'(b+c)$. Since $b>0$, $a'b<ab$, and so $a'b+a'c<ab+a'c$.
+By definition $a_0(b+c)\in A\odot(B+C)$, which is a dedekind cut. Therefore since 
+$a_0(b+c)<a'(b+c)=a'b+a'c<ab+a'c$, it follows by definition that $ab+a'c\in A\odot(B+C)$. So $x\in A\odot(B+C)$.
+\end{proof}
+\begin{proof}(13)
+We want to show
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R(A(B+C)=AB+AC)
+\end{equation*}
+
+
 
 
 \end{proof}
-
-
-
 
 
 
