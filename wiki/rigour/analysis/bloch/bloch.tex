@@ -4454,14 +4454,128 @@ AB=A((B+C)+(-C))
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B\geq D_0\land C\geq D_0)\to A(B+C)=AB+AC)
 \end{equation*}
-By lemma $\ref{ded_5}$ $-C>D_0$. So we have
+and by lemma $\ref{ded_5}$, $-C>D_0$. So we have
 \begin{equation*}
-AB=A((B+C)+(-C))\overset{\text{Case 1}}{=}A(B+C)+A(-C)\overset{\ref{R_distributivity_1},()}{=}
+AB=A((B+C)+(-C))\overset{\text{Case 1}}{=}A(B+C)+A(-C)\overset{(8),\ref{R_distributivity_1}}{=}A(B+C)+(-(AC))
+\end{equation*}
+and 
+\begin{align*}
+AB+AC&=(A(B+C)+(-(AC)))+AC\overset{(1)}{=}A(B+C)+((-(AC))+AC)\\
+&\overset{(2,4)}{=}A(B+C)+D_0\overset{(3)}{=}A(B+C)
+\end{align*}
+\indent Case 2b: $B+C<D_0$. Then by lemma \ref{ded_5}, $-(B+C)>D_0$.
+It follows from part (4) that $(B+C)+(-(B+C))=D_0$. So
+\begin{equation*}
+D_0=(B+C)+(-(B+C))\overset{(1,2)}{=}(B+(-(B+C)))+C
+\end{equation*}
+and
+\begin{align*}
+-C\overset{(3,2)}{=}D_0+(-C)&=((B+(-(B+C)))+C)+(-C)\\
+&\overset{(1)}{=}(B+(-(B+C)))+(C+(-C))\\
+&\overset{(4,3)}{=}(B+(-(B+C)))
+\end{align*}
+and
+\begin{align*}
+-(AC)&\overset{(8),\ref{R_distributivity_1}}{=}A(-C)=A(B+(-(B+C)))\overset{\text{Case 1}}{=}AB+A(-(B+C))\\
+&\overset{(8),\ref{R_distributivity_1}}{=}AB+(-(A(B+C)))
+\end{align*}
+and
+\begin{align*}
+A(B+C)&\overset{(3,4,1)}{=}((A(B+C))+AC)+(-(AC))\\
+&=((A(B+C))+AC)+(AB+(-(A(B+C))))\\
+&\overset{(2,1,4,3)}{=}AB+AC
+\end{align*}
+(next page)\newpage
+Case 3: $A\geq D_0\land B<D_0\land C\geq D_0$. Proving case 2 was tantamount to proving
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B\geq D_0\land C<D_0)\to A(B+C)=AB+AC)
+\end{equation*}
+So we have
+\begin{equation*}
+A(B+C)\overset{(2)}{=}A(C+B)\overset{\text{Case 2}}{=}AC+AB\overset{(2)}{=}AB+AC
+\end{equation*}
+\indent Case 4: $A\geq D_0\land B<D_0\land C<D_0$. By parts 7,2, and 3 we have $B+C<D_0+C=C<D_0$. So $B+C<D_0$ by transitivity. By lemma \ref{ded_5} we then have $-(B+C)>D_0$. Similar to case 2b, 
+we have
+\begin{equation*}
+D_0=(B+C)+(-(B+C))\overset{(1,2)}{=}(B+(-(B+C)))+C
+\end{equation*}
+and
+\begin{align*}
+-C\overset{(3,2)}{=}D_0+(-C)&=((B+(-(B+C)))+C)+(-C)\\
+&\overset{(1)}{=}(B+(-(B+C)))+(C+(-C))\\
+&\overset{(4,3)}{=}(B+(-(B+C)))
+\end{align*}
+Since proving case 3 was tantamount to proving
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B<D_0\land C\geq D_0)\to A(B+C)=AB+AC)
+\end{equation*}
+we have
+\begin{align*}
+-(AC)&\overset{(8),\ref{R_distributivity_1}}{=}A(-C)=A(B+(-(B+C)))\overset{\text{Case 3}}{=}AB+A(-(B+C))\\
+&\overset{(8),\ref{R_distributivity_1}}{=}AB+(-(A(B+C)))
+\end{align*}
+and
+\begin{align*}
+A(B+C)&\overset{(3,4,1)}{=}((A(B+C))+AC)+(-(AC))\\
+&=((A(B+C))+AC)+(AB+(-(A(B+C))))\\
+&\overset{(2,1,4,3)}{=}AB+AC
+\end{align*}
+\indent Case 5: $A<D_0\land B\geq D_0\land C\geq D_0$. By lemma \ref{ded_5} $-A>D_0$.
+We have
+\begin{equation*}
+-(A(B+C))\overset{\ref{R_distributivity_1}}{=}(-A)(B+C)\overset{\text{Case 1}}{=}(-A)B+(-A)C\overset{\ref{R_distributivity_1}}{=}(-(AB))+(-(AC))
+\end{equation*}
+and 
+\begin{align*}
+AB+AC&\overset{(2,1,4,3)}{=}(A(B+C)+(AB+AC))+(-(A(B+C)))\\
+&=(A(B+C)+(AB+AC))+((-(AB))+(-(AC)))\\
+&\overset{(2,1,4,3)}{=}A(B+C)
+\end{align*}
+(next page)\newpage
+Case 6: $A<D_0\land B\geq D_0\land C<D_0$. By lemma \ref{ded_5} $-A>D_0$.
+We have
+\begin{equation*}
+-(A(B+C))\overset{\ref{R_distributivity_1}}{=}(-A)(B+C)\overset{\text{Case 2}}{=}(-A)B+(-A)C\overset{\ref{R_distributivity_1}}{=}(-(AB))+(-(AC))
+\end{equation*}
+and
+\begin{align*}
+AB+AC&\overset{(2,1,4,3)}{=}(A(B+C)+(AB+AC))+(-(A(B+C)))\\
+&=(A(B+C)+(AB+AC))+((-(AB))+(-(AC)))\\
+&\overset{(2,1,4,3)}{=}A(B+C)
+\end{align*}
+\indent Case 7: $A<D_0\land B<D_0\land C\geq D_0$. Proving case 6 was tantamount to proving
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A<D_0\land B\geq D_0\land C<D_0)\to A(B+C)=AB+AC)
+\end{equation*}
+We have
+\begin{equation*}
+A(B+C)\overset{(2)}{=}A(C+B)\overset{\text{Case 6}}{=}AC+AB\overset{(2)}{=}AB+AC
+\end{equation*}
+\indent Case 8: $A<D_0\land B<D_0\land C<D_0$. By lemma \ref{ded_5} $-A>D_0$.
+Proving case 4 was tantamount to proving
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B<D_0\land C<D_0)\to A(B+C)=AB+AC)
+\end{equation*}
+So we have 
+\begin{equation*}
+-(A(B+C))\overset{\ref{R_distributivity_1}}{=}(-A)(B+C)\overset{\text{Case 4}}{=}(-A)B+(-A)C\overset{\ref{R_distributivity_1}}{=}(-(AB))+(-(AC))
+\end{equation*}
+and
+\begin{align*}
+AB+AC&\overset{(2,1,4,3)}{=}(A(B+C)+(AB+AC))+(-(A(B+C)))\\
+&=(A(B+C)+(AB+AC))+((-(AB))+(-(AC)))\\
+&\overset{(2,1,4,3)}{=}A(B+C)\qedhere
+\end{align*}
+\end{proof}
+(next page)\newpage
+\begin{proof}(14)
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A<B\land C>D_0)\to AC<BC)
 \end{equation*}
 
 
-\end{proof}
 
+\end{proof}
 
 
 
