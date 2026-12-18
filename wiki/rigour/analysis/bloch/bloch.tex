@@ -4378,7 +4378,7 @@ So $(-A)B=-(AB)$. Next suppose $B<D_0$. Then
 (-A)B=-((-A)\odot(-B))=-(AB)\qedhere
 \end{equation*}
 \end{proof}
-\begin{corollary}
+\begin{corollary}\label{R_distributivity_2}
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R((-A)(-B)=AB)
 \end{equation*}
@@ -4390,7 +4390,7 @@ Let arbitrary $A,B\in\mathbb R$. We have
 \overset{\ref{R_cdot_lemma_7}}{=}AB\qedhere
 \end{equation*}
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{R_distributivity_3}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}(A+B\in\mathbb R_{\geq0})
 \end{equation*}
@@ -4406,7 +4406,7 @@ Where either $B>D_0$ or $B=D_0$ implies $A+B>D_0$; the former by transitivity. B
 $A+B\geq D_0$ and therefore $A+B\in\mathbb R_{\geq0}$.
 \end{proof}
 \noindent(next page)\newpage
-\begin{lemma}
+\begin{lemma}\label{R_distributivity_4}
 \begin{equation*}
 \forall A\in\mathbb R_{\geq0}\forall B\in\mathbb R_{\geq0}\forall C\in\mathbb R_{\geq0}(A\odot(B+C)=(A\odot B)+(A\odot C))
 \end{equation*}
@@ -4435,8 +4435,29 @@ We want to show
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R(A(B+C)=AB+AC)
 \end{equation*}
-
-
+Let arbitrary $A,B,C\in\mathbb R$. We have 8 cases.\\
+\indent Case 1: $A\geq D_0\land B\geq D_0\land C\geq D_0$. By lemma \ref{R_distributivity_3}, $B+C\geq D_0$. We have, by definition,
+\begin{equation*}
+A(B+C)=A\odot(B+C)\overset{\ref{R_distributivity_4}}{=}(A\odot B)+(A\odot C)=AB+AC
+\end{equation*}
+\indent Case 2: $A\geq D_0\land B\geq D_0\land C<D_0$. We have two subcases.\\
+\indent Case 2a: $B+C\geq D_0$. We have
+\begin{equation*}
+B\overset{(3)}{=}B+D_0\overset{(4)}{=}B+(C+(-C))\overset{(1)}{=}(B+C)+(-C)
+\end{equation*}
+and
+\begin{equation*}
+AB=A((B+C)+(-C))
+\end{equation*}
+(next page)\newpage
+\noindent Proving case 1 was tantamount to showing
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A\geq D_0\land B\geq D_0\land C\geq D_0)\to A(B+C)=AB+AC)
+\end{equation*}
+By lemma $\ref{ded_5}$ $-C>D_0$. So we have
+\begin{equation*}
+AB=A((B+C)+(-C))\overset{\text{Case 1}}{=}A(B+C)+A(-C)\overset{\ref{R_distributivity_1},()}{=}
+\end{equation*}
 
 
 \end{proof}

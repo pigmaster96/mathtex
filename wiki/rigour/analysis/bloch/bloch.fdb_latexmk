@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797471572.18006 "bloch.tex" "bloch.pdf" "bloch" 1797471573.0228 0
+["pdflatex"] 1797605839.09101 "bloch.tex" "bloch.pdf" "bloch" 1797605840.04878 0
   "/etc/texmf/web2c/texmf.cnf" 1767433088.34546 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -97,9 +97,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1741904018 41538 c016915c1d51223b6dbbfe27341748a8 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1767433103 5467255 9a64d1b40e0b893fc5588ecce9d8accf ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1767433139 3348620 54815ecd3cfca19d87f06e16fc1eb500 ""
-  "bloch.aux" 1797471572.96534 6290 1f79652e040a408aeb875b70db3561e4 "pdflatex"
-  "bloch.tex" 1797471571.28531 259027 556fc77cc521c0d96951bae492b3d24a ""
-  "bloch.toc" 1797471572.96534 2403 2da1d84995e55455e0559cf3fe4c62e7 "pdflatex"
+  "bloch.aux" 1797605839.97373 6470 11492ec6bd22ae0bfbcfc9260378107e "pdflatex"
+  "bloch.tex" 1797605837.16963 260091 d005b2cc3ee3701e6055f8c52d9e9e16 ""
+  "bloch.toc" 1797605839.97373 2403 2da1d84995e55455e0559cf3fe4c62e7 "pdflatex"
   (generated)
   "bloch.aux"
   "bloch.log"
