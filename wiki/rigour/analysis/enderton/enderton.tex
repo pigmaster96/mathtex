@@ -2316,11 +2316,21 @@ Since $a\in\omega$ we also have $\{a\}\subseteq\omega$. It follows that $a^+=a\c
 \begin{theorem}[Recursion]
 Let $A$ be a set, $a\in A$, and $F:A\to A$. Then there exists a unique function $h:\omega\to A$ such that $h(0)=a$, and for every $n$ in $\omega$,
 $h(n^+)=F(h(n))$. 
-\begin{equation*}
-\exists!
-\end{equation*}
 \end{theorem}
+\begin{proof}
+We want to show
+\begin{equation*}
+\exists!h(h:\omega\to A\land h(0)=a\land\forall n\in\omega(h(n^+)=F(h(n))))
+\end{equation*}
+We start with uniqueness. Let $h$ be arbitrary such that $h:\omega\to A$, $h(0)=a$, and $\forall n\in\omega(h(n^+)=F(h(n)))$.
+Let $g$ be arbitrary such that $g:\omega\to A$, $g(0)=a$, and $\forall n\in\omega(h(n^+)=F(g(n)))$. 
+We want to show $h=g$. We first show $\forall n\in\omega(h(n)=g(n))$. The set 
+\begin{equation*}
+D=\{n\in\omega\mid h(n)=g(n)\}
+\end{equation*}
+exists by separation.
 
+\end{proof}
 
 
 
