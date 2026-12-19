@@ -4597,10 +4597,44 @@ BC=AC+C(B+(-A))\overset{(2,7)}{>}AC+D_0\overset{(3)}{=}AC\qedhere
 \subsection{Least Upper Bound Property}
 \begin{definition}
 Let $A\subseteq\mathbb R$ be a set.
-
+\begin{itemize}
+\item The set $A$ is \textbf{bounded above} if there is some $M\in\mathbb R$ such that $X\leq M$ for all $X\in A$. 
+\begin{equation*}
+\exists M\in\mathbb R\forall X\in A(X\leq M)
+\end{equation*}
+The number $M$ is called an \textbf{upper bound} of $A$ if it fulfills this condition.
+\begin{equation*}
+\forall X\in A(X\leq M)
+\end{equation*}
+\item The set $A$ is \textbf{bounded below} if there is some $P\in\mathbb R$ such that $X\geq P$ for all $X\in A$. 
+\begin{equation*}
+\exists P\in\mathbb R\forall X\in A(X\geq P)
+\end{equation*}
+The number $P$ is called a \textbf{lower bound} of $A$ if it fulfills this condition.
+\begin{equation*}
+\forall X\in A(X\geq P)
+\end{equation*}
+\item The set $A$ is \textbf{bounded} if it is bounded above and bounded below.
+\item Let $M\in\mathbb R$. The number $M$ is a \textbf{least upper bound} or a \textbf{supremum} of $A$ if $M$ is an upper bound of $A$, and if $M\leq T$ for all upper bounds $T$ of $A$.
+\begin{equation*}
+\forall X\in A(X\leq M)\land\forall T\in\mathbb R(\forall X\in A(X\leq T)\to M\leq T)
+\end{equation*}
+\item Let $P\in\mathbb R$. The number $P$ is a \textbf{greatest lower bound} or \textbf{infimum} of $A$ if $P$ is a lower bound of $A$, and if $P\geq V$ for all lower bounds $V$ of $A$. 
+\begin{equation*}
+\forall X\in A(X\geq P)\land\forall V\in\mathbb R(\forall X\in A(X\geq V)\to P\geq V)
+\end{equation*}
+\end{itemize}
 \end{definition}
+\noindent(next page)\newpage
+\begin{theorem}[Greatest Lower Bound Property]
+Let $A\subseteq\mathbb R$ be a set. If $A$ is non-empty and bounded below; then $A$ has a greatest lower bound.
+\end{theorem}
+\begin{proof}
 
 
+
+
+\end{proof}
 
 
 
