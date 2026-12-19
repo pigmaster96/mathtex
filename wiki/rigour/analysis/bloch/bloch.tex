@@ -4568,14 +4568,44 @@ AB+AC&\overset{(2,1,4,3)}{=}(A(B+C)+(AB+AC))+(-(A(B+C)))\\
 \end{align*}
 \end{proof}
 (next page)\newpage
-\begin{proof}(14)
+\begin{lemma}
+\begin{equation*}
+\forall A\in\mathbb R\forall B\in\mathbb R((A>D_0\land B>D_0)\to AB>D_0)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $A,B\in\mathbb R$. Suppose $A,B>D_0$. By lemma \ref{R_cdot_lemma_5} we have $A\odot B>D_0$. So by definition $AB=A\odot B>D_0$.
+\end{proof}
+\begin{proof}(14) 
+We want to show
 \begin{equation*}
 \forall A\in\mathbb R\forall B\in\mathbb R\forall C\in\mathbb R((A<B\land C>D_0)\to AC<BC)
 \end{equation*}
-
-
-
+Let arbitrary $A,B,C\in\mathbb R$. Suppose $A<B$ and $C>D_0$. By parts 4 and 7, $D_0=A+(-A)<B+(-A)$. By the previous lemma we then have $C(B+(-A))>D_0$.
+It follows that
+\begin{align*}
+AC+C(B+(-A))&\overset{(13)}{=}AC+(CB+C(-A))\overset{(8),\ref{R_distributivity_1}}{=}AC+(BC+(-(AC)))\\
+&\overset{(2,1)}{=}(AC+(-(AC)))+BC\overset{(4,2,3)}{=}BC
+\end{align*}
+So 
+\begin{equation*}
+BC=AC+C(B+(-A))\overset{(2,7)}{>}AC+D_0\overset{(3)}{=}AC\qedhere
+\end{equation*}
 \end{proof}
+\newpage
+
+\subsection{Least Upper Bound Property}
+\begin{definition}
+Let $A\subseteq\mathbb R$ be a set.
+
+\end{definition}
+
+
+
+
+
+
+
 
 
 
