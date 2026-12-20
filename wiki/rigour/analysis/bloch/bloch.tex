@@ -3000,7 +3000,7 @@ Let arbitrary $x,y,z,w\in\mathbb Q$. Suppose $0<x<y$ and $0<z<w$. We then have $
 $xz<yw$.
 \end{proof}
 \noindent(next page)\newpage
-\begin{theorem}
+\begin{theorem}\label{more_Q_theorems}
 Defining 2 as $1+1$, 
 \begin{enumerate}
 \item $1<2$
@@ -3315,7 +3315,7 @@ Let $A\subseteq\mathbb Q$ be a set. The set $A$ is a \textbf{Dedekind cut} if th
 \item Let $x\in A$. Then there is some $y\in A$ such that $y<x$.
 \end{enumerate}
 \end{definition}
-\begin{lemma}
+\begin{lemma}\label{rational_cut}
 Let $r\in\mathbb Q$. The set 
 \begin{equation*}
 D=\{x\in\mathbb Q\mid x>r\}
@@ -4688,14 +4688,65 @@ Let $i:\mathbb Q\to\mathbb R$ be defined by $i(x)=D_x$ for all $x\in\mathbb Q$. 
 \end{enumerate}
 \end{enumerate}
 \end{theorem}
-\begin{proof}
+\begin{proof}(1)
+First the domain bound dom$(i)=\mathbb Q$.
+Let arbitrary $x\in\text{dom}(i)$. Then there exists $y$ such that $\langle x,y\rangle\in i$.
+By definition there exists $a\in\mathbb Q$ where $x=a$, so $x\in\mathbb Q$. 
+Next let arbitrary $x\in\mathbb Q$. The set $D_x=\{y\in\mathbb Q\mid y>x\}$ exists by separation. By definition $\langle x,D_x\rangle\in i$, so $x\in\text{dom}(i)$.\\
+\indent Next the range bound ran$(i)\subseteq\mathbb R$. Let arbitrary $y\in\text{ran}(i)$. There then exists $x$ such that $\langle x,y\rangle\in i$.
+By definition there exists $a\in\mathbb Q$ such that $y=D=\{z\in\mathbb Q\mid z>a\}$.
+This is the rational cut at $a$, which, by lemma \ref{rational_cut}, is a dedekind cut and is therefore real.
+So $y=D\in\mathbb R$.\\
+\indent Next functionality. Let arbitrary $x\in\text{dom}(i)$. There exists $y$ such that $\langle x,y\rangle\in i$. By definition there exists $a\in\mathbb Q$ such that $x=a$ and 
+$y=D_a=\{z\in\mathbb Q\mid z>a\}$. Let $y'$ be arbitrary such that $\langle x,y'\rangle\in i$.
+Then by definition there exists $a'\in\mathbb Q$ such that $x=a'$ and $y'=D_{a'}=\{z\in\mathbb Q\mid z>a'\}$. We have $a=x=a'$, so $D_a$ and $D_{a'}$ are defined by the same condition and are 
+therefore equal by extensionality. So $y=D_a=D_{a'}=y'$.\\
+\indent Finally injectivity. Let arbitrary $y\in\text{ran}(i)$. There exists $x$ such that $\langle x,y\rangle\in i$. By definition there exists $a\in\mathbb Q$ such that 
+$x=a$ and $y=D_a=\{z\in\mathbb Q\mid z>a\}$. Let $x'$ be arbitrary such that $\langle x',y\rangle\in i$.
+Similarly by definition there exists $a'\in\mathbb Q$ such that $x'=a'$ and $y=D_{a'}=\{z\in\mathbb Q\mid z>a'\}$. We have $D_a=y=D_{a'}$.
+Suppose for contradiction that $a'\neq a$. By rational trichotomy we have two cases. 
+First, if $a'>a$, then $a'\in D_a$ while $a'\notin D_{a'}$, contradicting $D_a=D_{a'}$.
+Next, if $a'<a$, then $a\in D_{a'}$ while $a\notin D_a$, again contradicting $D_a=D_{a'}$. So we must have $a=a'$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{proof}(2)
+By definition the pair $\langle 0,D\rangle$, where $D=\{x\in\mathbb Q\mid x>0\}$, is a member of $i$. Since $D$ is defined by the same condition as the rational cut at 0, $D_0$, they are equal by 
+extensionality. So $i(0)=D=D_0$.\\
+\indent Similarly, by definition the pair $\langle 1,D\rangle$, where $D=\{x\in\mathbb Q\mid x>1\}$, is a member of $i$. Since $D$ is defined by the same condition as the rational cut at 1, $D_1$, they are equal by 
+extensionality. So $i(1)=D=D_1$. 
+\end{proof}
+\begin{proof}(3a)
+We want to show
+\begin{equation*}
+\forall r\in\mathbb Q\forall s\in\mathbb Q(i(r+s)=i(r)+i(s))
+\end{equation*}
+Let arbitrary $r,s\in\mathbb Q$. By definition $i(r+s)=\{x\in\mathbb Q\mid x>r+s\}$, $i(r)=\{x\in\mathbb Q\mid x>r\}$, and $i(s)=\{x\in\mathbb Q\mid x>s\}$.
+Also by definition $i(r)+i(s)=\{x\in\mathbb Q\mid\exists a\in i(r)\exists b\in i(s)(x=a+b)\}$.\\
+\indent Let arbitrary $x\in i(r+s)$. By definition $x>r+s$. It follows from theorem \ref{more_Q_theorems} that $x>\frac{x+(r+s)}{2}>r+s$. So $\frac{x+(r+s)}{2}+(-s)>r$ and 
+$\frac{x+(r+s)}{2}+(-r)>s$, meaning $\frac{x+(r+s)}{2}+(-s)\in i(r)$ and $\frac{x+(r+s)}{2}+(-r)\in i(s)$
+We have, by definition,
+\begin{equation*}
+\left(\frac{x+(r+s)}{2}+(-s)\right)+\left(\frac{x+(r+s)}{2}+(-r)\right)\in i(r)+i(s)
+\end{equation*}
+where 
+\begin{align*}
+&\left(\frac{x+(r+s)}{2}+(-s)\right)+\left(\frac{x+(r+s)}{2}+(-r)\right)\\
+&=\left(\left(\frac{x+(r+s)}{2}+\frac{x+(r+s)}{2}\right)+(-s)\right)+(-r)\\
+&=\left(\frac{x+(r+s)}{2}\cdot(1+1)+(-s)\right)+(-r)\\
+&=\left(\frac{x+(r+s)}{2}\cdot2+(-s)\right)+(-r)\\
+&=((x+(r+s))+(-s))+(-r)\\
+&=x
+\end{align*}
+So $x\in i(r)+i(s)$.\\
+\indent Next let arbitrary $x\in i(r)+i(s)$. By definition there exists $a\in i(r)$ and $b\in i(s)$ such that $x=a+b$.
+By definition $a>r$ and $b>s$. It follows that $a+b>r+b$ and $r+b>r+s$, where by transitivity $a+b>r+s$. So by definition $a+b\in i(r+s)$, and $x\in i(r+s)$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{proof}(3b)
+
 
 
 \end{proof}
-
-
-
-
 
 
 
