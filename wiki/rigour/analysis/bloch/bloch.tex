@@ -4630,6 +4630,7 @@ The number $P\in\mathbb R$ is called a \textbf{lower bound} of $A$ if it fulfill
 Let $A\subseteq\mathbb R$ be a set. If $A$ is nonempty and bounded below, then $A$ has a greatest lower bound.
 \end{theorem}
 \begin{proof}
+Suppose $A$ is nonempty and bounded below.
 We need to show
 \begin{equation*}
 \exists X\in\mathbb R(\forall a\in A(X\leq a)\land\forall V\in\mathbb R(\forall a\in A(V\leq a)\to V\leq X))
@@ -4646,6 +4647,46 @@ By definition $V\leq a$, meaning $a\subseteq V$, so $x\in V$. So $X\subseteq V$ 
 \end{proof}
 \begin{theorem}[Least Upper Bound Property]
 Let $A\subseteq\mathbb R$ be a set. If $A$ is nonempty and bounded above, then $A$ has a least upper bound.
+\end{theorem}
+\begin{proof}
+Suppose $A$ is nonempty and bounded above. We need to show
+\begin{equation*}
+\exists X\in\mathbb R(\forall a\in A(a\leq X)\land\forall T\in\mathbb R(\forall a\in A(a\leq T)\to X\leq T))
+\end{equation*}
+We define the set $U=\{a\in\mathbb R\mid\text{$a$ is an upper bound on $A$}\}$. That is, the set where
+\begin{equation*}
+\forall x(x\in U\leftrightarrow x\in\mathbb R\land\forall a\in A(a\leq x))
+\end{equation*}
+which exists by separation with $\mathbb R$ as a bounding set. Since $A$ is bounded above, there exists $M\in\mathbb R$ that is an upper bound on $A$. 
+By definition $M\in U$, so $U\neq\emptyset$. We show that $U$ is bounded below. Since $A$ is nonempty, there exists $x\in A$, where since $A\subseteq\mathbb R$, $x\in\mathbb R$.
+Let arbitrary $y\in U$. By definition we then have $x\leq y$, so $x$ is a lower bound on $U$ and $U$ is bounded below.\\
+\indent $U\subseteq\mathbb R$, where $U$ is nonempty and bounded below. By the greatest lower 
+bound property there then exists $L\in\mathbb R$ such that $L$ is a greatest lower bound on $U$. We propose that $L$ is
+a least upper bound of $A$.\\
+\indent First we show that every $a\in A$ is a lower bound on $U$. That is, $\forall a\in A\forall x\in U(a\leq x)$. Letting arbitrary $a\in A$ and $x\in U$, it follows by the definition of $U$ that $a\leq x$.\\
+\indent Now let arbitrary $a\in A$. Then $a$ is a lower bound on $U$. Since $L$ is a greatest lower bound on $U$, it follows that $a\leq L$. So $L$ is an upper bound on $A$. Finally, let 
+arbitrary $T\in\mathbb R$ and suppose that $T$ is an upper bound on $A$. By definition $T\in U$, so since $L$ is a lower bound on $U$, $L\leq T$. We are done.
+\end{proof}
+\newpage
+
+\subsection{Joining the rationals and the reals}
+\begin{theorem}
+Let $i:\mathbb Q\to\mathbb R$ be defined by $i(x)=D_x$ for all $x\in\mathbb Q$. That is,
+\begin{equation*}
+\forall x(x\in i\leftrightarrow\exists a\in\mathbb Q\exists D(x=\langle a,D\rangle\land\forall y(y\in D\leftrightarrow(y\in\mathbb Q\land y>a))))
+\end{equation*}
+\begin{enumerate}
+\item The function $i:\mathbb Q\to\mathbb R$ is injective.
+\item $i(0)=D_0$ and $i(1)=D_1$.
+\item Let $r,s\in\mathbb Q$. Then
+\begin{enumerate}
+\item $i(r+s)=i(r)+i(s)$
+\item $i(-r)=-i(r)$
+\item $i(rs)=i(r)i(s)$
+\item If $r\neq0$ then $i(r^{-1})=(i(r))^{-1}$
+\item $r<s$ if and only if $i(r)<i(s)$
+\end{enumerate}
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 

@@ -31,3 +31,4 @@
 \contentsline {subsection}{\numberline {1.5.1}Definitions and Operations}{88}{}%
 \contentsline {subsection}{\numberline {1.5.2}Properties}{97}{}%
 \contentsline {subsection}{\numberline {1.5.3}Least Upper Bound Property}{112}{}%
+\contentsline {subsection}{\numberline {1.5.4}Joining the rationals and the reals}{114}{}%
