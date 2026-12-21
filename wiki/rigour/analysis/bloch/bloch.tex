@@ -4743,6 +4743,90 @@ By definition $a>r$ and $b>s$. It follows that $a+b>r+b$ and $r+b>r+s$, where by
 \end{proof}
 \noindent(next page)\newpage
 \begin{proof}(3b)
+We want to show
+\begin{equation*}
+\forall r\in\mathbb Q(i(-r)=-i(r))
+\end{equation*}
+Let arbitrary $r\in\mathbb Q$. 
+By part (3a) $i(r+(-r))=i(r)+i(-r)$. We have
+\begin{equation*}
+i(r)+(-i(r))=D_0\overset{(2)}{=}i(0)=i(r+(-r))=i(r)+i(-r)
+\end{equation*}
+and then by the field axioms,
+\begin{align*}
+-i(r)&=D_0+(-i(r))=(i(r)+(-i(r)))+(-i(r))=(i(r)+i(-r))+(-i(r))\\
+&=(i(r)+(-i(r)))+i(-r)=i(-r)\qedhere
+\end{align*}
+\end{proof}
+\begin{proof}(3c)
+We want to show
+\begin{equation*}
+\forall r\in\mathbb Q\forall s\in\mathbb Q(i(rs)=i(r)i(s))
+\end{equation*}
+Let arbitrary $r,s\in\mathbb Q$. By definition $i(rs)=\{x\in\mathbb Q\mid x>rs\}$, $i(r)=\{x\in\mathbb Q\mid x>r\}$, and $i(s)=\{x\in\mathbb Q\mid x>s\}$.
+We have four cases.\\
+\indent Case 1: $r\geq0\land s\geq0$. We have two subcases.\\
+\indent Case 1a: $r=0\lor s=0$. If $r=0$ then 
+\begin{equation*}
+i(rs)=i(0\cdot s)=i(0)=D_0
+\end{equation*}
+and 
+\begin{equation*}
+i(r)i(s)=i(0)i(s)=D_0i(s)=D_0
+\end{equation*}. 
+So $i(rs)=D_0=i(r)i(s)$. If $s=0$ we similarly have
+\begin{equation*}
+i(rs)=i(r\cdot 0)=i(0)=D_0
+\end{equation*}
+and 
+\begin{equation*}
+i(r)i(s)=i(r)i(0)=i(r)D_0=D_0
+\end{equation*}
+So $i(rs)=D_0=i(r)i(s)$.\\
+\indent Case 1b: $r\neq0\land s\neq0$. Since $r,s\geq0$, this implies $r>0$ and $s>0$.
+It follows that $i(r),i(s)\subseteq D_0$ and by definition
+$i(r),i(s)\geq D_0$.
+By definition $i(r)i(s)=i(r)\odot i(s)$. First let arbitrary $x\in i(rs)$. We need to show
+\begin{equation*}
+\exists a\in i(r)\exists b\in i(s)(x=ab)
+\end{equation*}
+We know $x>rs$, so $x+(-(rs))>rs+(-(rs))=0$. Since $r>0$, $2r>0$ and then $\frac{1}{2r}>0$. We define
+\begin{equation*}
+z=\frac{x+(-(rs))}{2r}
+\end{equation*}
+where $z=(x+(-(rs)))\cdot\frac{1}{2r}>0$\\
+(next page)\newpage
+Since $s,z>0$, we have $s+z>s$, where by transitivity $s+z>0$. It also follows by definition that $s+z\in i(s)$. Now see that
+\begin{align*}
+r(s+z)&=rs+rz\\
+&=rs+r\cdot\frac{x+(-(rs))}{2r}\\
+&=rs+\frac{x+(-(rs))}{2}\\
+&=\frac{2(rs)}{2}+\frac{x+(-(rs))}{2}\\
+&=\frac{x+rs}{2}
+\end{align*}
+where, since $x>rs$, it follows from theorem \ref{more_Q_theorems} that 
+\begin{equation*}
+r(s+z)=\frac{x+rs}{2}\overset{\ref{more_Q_theorems}}{<}x
+\end{equation*}
+Since $s+z>0$, we have $(s+z)^{-1}>0$. So 
+\begin{equation*}
+(r(s+z))(s+z)^{-1}<x(s+z)^{-1}
+\end{equation*}
+where
+\begin{equation*}
+(r(s+z))(s+z)^{-1}=r((s+z)(s+z)^{-1})=r
+\end{equation*}
+So $x(s+z)^{-1}>r$, and by definition $x(s+z)^{-1}\in i(r)$.\\
+\indent Finally we have
+\begin{equation*}
+(s+z)(x(s+z)^{-1})=x((s+z)(s+z)^{-1})=x
+\end{equation*}
+So by definition $x\in i(r)\odot i(s)=i(r)i(s)$.\\
+\indent For the other direction, let arbitrary $x\in i(r)i(s)$. Since $i(r)i(s)=i(r)\odot i(s)$ there exists $a\in i(r)$ and $b\in i(s)$ such that $x=ab$.
+By definition $a>r>0$ and $b>s>0$. So $ab>rb$ and $rb>rs$, meaning $ab>rs$ by transitivity.
+It follows that $x=ab\in i(rs)$.\\
+\indent Case 2:
+
 
 
 
