@@ -2323,14 +2323,38 @@ We want to show
 \exists!h(h:\omega\to A\land h(0)=a\land\forall n\in\omega(h(n^+)=F(h(n))))
 \end{equation*}
 We start with uniqueness. Let $h$ be arbitrary such that $h:\omega\to A$, $h(0)=a$, and $\forall n\in\omega(h(n^+)=F(h(n)))$.
-Let $g$ be arbitrary such that $g:\omega\to A$, $g(0)=a$, and $\forall n\in\omega(h(n^+)=F(g(n)))$. 
+Let $g$ be arbitrary such that $g:\omega\to A$, $g(0)=a$, and $\forall n\in\omega(g(n^+)=F(g(n)))$.
 We want to show $h=g$. We first show $\forall n\in\omega(h(n)=g(n))$. The set 
 \begin{equation*}
 D=\{n\in\omega\mid h(n)=g(n)\}
 \end{equation*}
-exists by separation.
+exists by separation. It suffices to show that $D$ is inductive.\\
+\indent Firstly, by definition $h(\emptyset)=h(0)=a=g(0)=g(\emptyset)$, so $\emptyset\in D$ by definition. Next let arbitrary $x\in D$. Then by definition $x\in\omega$ and $h(x)=g(x)$. 
+Since $\omega$ is inductive $x^+\in\omega$. By definition
+\begin{equation*}
+h(x^+)=F(h(x))=F(g(x))=g(x^+)
+\end{equation*}
+so $x^+\in D$, and $D$ is inductive. It follows by the induction principle that $D=\omega$.\\
+\indent Let arbitrary $\langle x,y\rangle\in h$. Since $h\subseteq\omega\times A$, we have $x\in\omega$. So $x\in D$ and $y=h(x)=g(x)$. So $\langle x,y\rangle\in g$. 
+Similarly let arbitrary $\langle x,y\rangle\in g$. Since $g\subseteq\omega\times A$, we have $x\in\omega$. So $x\in D$ and $y=g(x)=h(x)$. So $\langle x,y\rangle\in h$. So by extensionality $h=g$.
+This proves uniqueness.\\
+\indent Now existence. We define the set $C$ where
+\begin{equation*}
+\forall X(X\in C\leftrightarrow(X\subseteq\omega\times A\land\langle 0,a\rangle\in X\land\forall n\forall y(\langle n,y\rangle\in X\to\langle n^+,F(y)\rangle\in X)))
+\end{equation*}
+where existence follows by separation, with $\mathscr P(\omega\times A)$ as a bounding set. We propose that $h=\bigcup C$ is the desired function.\\
+\indent First we prove a few facts. We first show $C$ is nonempty; we show $\omega\times A\in C$. We have $\omega\times A\subseteq\omega\times A$. Since $0=\emptyset\in\omega$ and $a\in A$, we also
+know $\langle 0,a\rangle\in\omega\times A$. Let $n$ and $y$ be arbitrary such that $\langle n,y\rangle\in\omega\times A$.
+Since $\omega$ is inductive, $n^+\in\omega$. Since $y\in A$ and $F:A\to A$ we also have $F(y)\in A$. It follows that $\langle n^+,F(y)\rangle\in\omega\times A$ and by definition
+$\omega\times A\in C$, so $C$ is nonempty.\\
+\indent Next we show $h\in C$.
+
+
+
 
 \end{proof}
+
+
 
 
 
