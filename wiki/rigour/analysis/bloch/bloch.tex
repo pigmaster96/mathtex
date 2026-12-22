@@ -4825,12 +4825,73 @@ So by definition $x\in i(r)\odot i(s)=i(r)i(s)$.\\
 \indent For the other direction, let arbitrary $x\in i(r)i(s)$. Since $i(r)i(s)=i(r)\odot i(s)$ there exists $a\in i(r)$ and $b\in i(s)$ such that $x=ab$.
 By definition $a>r>0$ and $b>s>0$. So $ab>rb$ and $rb>rs$, meaning $ab>rs$ by transitivity.
 It follows that $x=ab\in i(rs)$.\\
-\indent Case 2:
-
-
-
-
+\indent Case 2: $r<0\land s\geq0$. Proving case 1 was tantamount to showing
+\begin{equation*}
+\forall r\in\mathbb Q\forall s\in\mathbb Q((r\geq0\land s\geq0)\to i(rs)=i(r)i(s))
+\end{equation*}
+$r<0$ implies $-r>0$. We have $-((-r)s)=-(-(rs))=rs$. So
+\begin{align*}
+i(rs)&=i(-((-r)s))\overset{3b}{=}-i((-r)s)\overset{\text{Case 1}}{=}-(i(-r)i(s))\overset{\text{Case 1}}{=}-((-i(r))i(s))\\
+&=-(-(i(r)i(s)))=i(r)i(s)
+\end{align*}
+(next page)\newpage
+\indent Case 3: $r\geq0\land s<0$. Proving case 2 was tantamount to showing
+\begin{equation*}
+\forall r\in\mathbb Q\forall s\in\mathbb Q((r<0\land s\geq0)\to i(rs)=i(r)i(s))
+\end{equation*}
+We have, by rational commutativity and then real commutativity,
+\begin{equation*}
+i(rs)=i(sr)\overset{\text{Case 2}}{=}i(s)i(r)=i(r)i(s)
+\end{equation*}
+\indent Case 4: $r<0\land s<0$. Then $-r,-s>0$. We have 
+\begin{equation*}
+(-r)(-s)=-(r(-s))=-(-(rs))=rs
+\end{equation*}
+So 
+\begin{align*}
+i(rs)&=i((-r)(-s))\overset{\text{Case 1}}{=}i(-r)i(-s)\overset{3b}{=}(-i(r))(-i(s))\\
+&=-(i(r)(-i(s)))=-(-(i(r)i(s)))=i(r)i(s)\qedhere
+\end{align*}
 \end{proof}
+\begin{proof}(3d)
+We want to show
+\begin{equation*}
+\forall r\in\mathbb Q(r\neq0\to i(r^{-1})=(i(r))^{-1})
+\end{equation*}
+Let arbitrary $r\in\mathbb Q$. Suppose $r\neq0$. Then $r^{-1}$ is defined. We have
+\begin{equation*}
+i(r)i(r^{-1})\overset{3c}{=}i(rr^{-1})=i(1)\overset{2}=D_1
+\end{equation*}
+Since $r\neq0$, $i(r)\neq i(0)$ by injectivity.
+So $i(r)\neq D_0$ and $(i(r))^{-1}$ is defined. We have
+\begin{equation*}
+i(r)(i(r))^{-1}=D_1=i(r)i(r^{-1})
+\end{equation*}
+and
+\begin{equation*}
+(i(r))^{-1}=(i(r))^{-1}(i(r)(i(r))^{-1})=(i(r))^{-1}(i(r)i(r^{-1}))=i(r^{-1})\qedhere
+\end{equation*}
+\end{proof}
+\begin{proof}(3e)
+We want to show
+\begin{equation*}
+\forall r\in\mathbb Q\forall s\in\mathbb Q(r<s\leftrightarrow i(r)<i(s))
+\end{equation*}
+Let arbitrary $r,s\in\mathbb Q$. First suppose $r<s$. Let arbitrary $x\in i(s)$. Then by definition $x>s$ and by transitivity $x>r$. So by definition $x\in i(r)$ and $i(s)\subseteq i(r)$. 
+By definition $s\in i(r)$ and $s\notin i(s)$, so $i(r)\neq i(s)$ and $i(s)\subsetneq i(r)$.
+So $i(s)>i(r)$.\\
+\indent Next suppose $i(r)<i(s)$. This means $i(s)\subsetneq i(r)$. Suppose for contradiction that $r\geq s$. In the first case suppose $r=s$. Since $i(s)\subsetneq i(r)$ there exists $x\in i(r)$ 
+where $x\notin i(s)$. By definition $x>r$, so $x>s$, which would imply $x\in i(s)$, a contradiction. 
+In the second case suppose $r>s$. Letting arbitrary $x\in i(r)$, by definition $x>r$ and then $x>s$ by transitivity. So $x\in i(s)$ and $i(r)\subseteq i(s)$. This would imply $i(s)=i(r)$, which 
+is a contradiction. It follows that we must have $r<s$.
+\end{proof}
+\newpage
+
+\chapter{Properties of the Reals}
+\section{}
+
+
+
 
 
 

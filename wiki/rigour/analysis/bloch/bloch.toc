@@ -1,34 +1,36 @@
-\contentsline {chapter}{\numberline {1}Construction of the Real Numbers}{2}{}%
-\contentsline {section}{\numberline {1.1}Axioms for the Natural numbers}{2}{}%
-\contentsline {subsection}{\numberline {1.1.1}Peano Postulates}{2}{}%
-\contentsline {subsection}{\numberline {1.1.2}Consequences of Peano Postulates}{3}{}%
-\contentsline {subsection}{\numberline {1.1.3}Addition on $\mathbb N$}{6}{}%
-\contentsline {subsection}{\numberline {1.1.4}Multiplication on $\mathbb N$}{8}{}%
-\contentsline {subsection}{\numberline {1.1.5}Properties of addition and multiplication on the naturals}{11}{}%
-\contentsline {subsection}{\numberline {1.1.6}Ordering on $\mathbb N$}{18}{}%
-\contentsline {subsection}{\numberline {1.1.7}Well-ordering}{22}{}%
-\contentsline {section}{\numberline {1.2}Construction of the Integers}{23}{}%
-\contentsline {subsection}{\numberline {1.2.1}Construction}{23}{}%
-\contentsline {subsection}{\numberline {1.2.2}Operations on the integers}{24}{}%
-\contentsline {subsection}{\numberline {1.2.3}Ordering}{27}{}%
-\contentsline {subsection}{\numberline {1.2.4}Properties}{30}{}%
-\contentsline {subsection}{\numberline {1.2.5}Joining the naturals and the integers}{37}{}%
-\contentsline {subsection}{\numberline {1.2.6}More properties}{40}{}%
-\contentsline {subsection}{\numberline {1.2.7}Discreteness}{44}{}%
-\contentsline {subsection}{\numberline {1.2.8}More proofs}{46}{}%
-\contentsline {subsection}{\numberline {1.2.9}Well-ordering on the positive integers}{48}{}%
-\contentsline {section}{\numberline {1.3}Construction of the Rationals}{49}{}%
-\contentsline {subsection}{\numberline {1.3.1}Construction}{49}{}%
-\contentsline {subsection}{\numberline {1.3.2}Operations}{50}{}%
-\contentsline {subsection}{\numberline {1.3.3}Properties}{58}{}%
-\contentsline {subsection}{\numberline {1.3.4}Joining the integers and the rationals}{67}{}%
-\contentsline {subsection}{\numberline {1.3.5}More operations}{69}{}%
-\contentsline {subsection}{\numberline {1.3.6}More properties}{73}{}%
-\contentsline {section}{\numberline {1.4}Dedekind Cuts}{81}{}%
-\contentsline {subsection}{\numberline {1.4.1}Definitions}{81}{}%
-\contentsline {subsection}{\numberline {1.4.2}More properties}{83}{}%
-\contentsline {section}{\numberline {1.5}Construction of the Reals}{88}{}%
-\contentsline {subsection}{\numberline {1.5.1}Definitions and Operations}{88}{}%
-\contentsline {subsection}{\numberline {1.5.2}Properties}{97}{}%
-\contentsline {subsection}{\numberline {1.5.3}Least Upper Bound Property}{112}{}%
-\contentsline {subsection}{\numberline {1.5.4}Joining the rationals and the reals}{114}{}%
+\contentsline {chapter}{\numberline {1}Construction of the Real Numbers}{3}{}%
+\contentsline {section}{\numberline {1.1}Axioms for the Natural numbers}{3}{}%
+\contentsline {subsection}{\numberline {1.1.1}Peano Postulates}{3}{}%
+\contentsline {subsection}{\numberline {1.1.2}Consequences of Peano Postulates}{4}{}%
+\contentsline {subsection}{\numberline {1.1.3}Addition on $\mathbb N$}{7}{}%
+\contentsline {subsection}{\numberline {1.1.4}Multiplication on $\mathbb N$}{9}{}%
+\contentsline {subsection}{\numberline {1.1.5}Properties of addition and multiplication on the naturals}{12}{}%
+\contentsline {subsection}{\numberline {1.1.6}Ordering on $\mathbb N$}{19}{}%
+\contentsline {subsection}{\numberline {1.1.7}Well-ordering}{23}{}%
+\contentsline {section}{\numberline {1.2}Construction of the Integers}{24}{}%
+\contentsline {subsection}{\numberline {1.2.1}Construction}{24}{}%
+\contentsline {subsection}{\numberline {1.2.2}Operations on the integers}{25}{}%
+\contentsline {subsection}{\numberline {1.2.3}Ordering}{28}{}%
+\contentsline {subsection}{\numberline {1.2.4}Properties}{31}{}%
+\contentsline {subsection}{\numberline {1.2.5}Joining the naturals and the integers}{38}{}%
+\contentsline {subsection}{\numberline {1.2.6}More properties}{41}{}%
+\contentsline {subsection}{\numberline {1.2.7}Discreteness}{45}{}%
+\contentsline {subsection}{\numberline {1.2.8}More proofs}{47}{}%
+\contentsline {subsection}{\numberline {1.2.9}Well-ordering on the positive integers}{49}{}%
+\contentsline {section}{\numberline {1.3}Construction of the Rationals}{50}{}%
+\contentsline {subsection}{\numberline {1.3.1}Construction}{50}{}%
+\contentsline {subsection}{\numberline {1.3.2}Operations}{51}{}%
+\contentsline {subsection}{\numberline {1.3.3}Properties}{59}{}%
+\contentsline {subsection}{\numberline {1.3.4}Joining the integers and the rationals}{68}{}%
+\contentsline {subsection}{\numberline {1.3.5}More operations}{70}{}%
+\contentsline {subsection}{\numberline {1.3.6}More properties}{74}{}%
+\contentsline {section}{\numberline {1.4}Dedekind Cuts}{82}{}%
+\contentsline {subsection}{\numberline {1.4.1}Definitions}{82}{}%
+\contentsline {subsection}{\numberline {1.4.2}More properties}{84}{}%
+\contentsline {section}{\numberline {1.5}Construction of the Reals}{89}{}%
+\contentsline {subsection}{\numberline {1.5.1}Definitions and Operations}{89}{}%
+\contentsline {subsection}{\numberline {1.5.2}Properties}{98}{}%
+\contentsline {subsection}{\numberline {1.5.3}Least Upper Bound Property}{113}{}%
+\contentsline {subsection}{\numberline {1.5.4}Joining the rationals and the reals}{115}{}%
+\contentsline {chapter}{\numberline {2}Properties of the Reals}{120}{}%
+\contentsline {section}{\numberline {2.1}}{120}{}%
