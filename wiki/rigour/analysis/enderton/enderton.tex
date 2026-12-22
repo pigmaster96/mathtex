@@ -2342,17 +2342,69 @@ This proves uniqueness.\\
 \begin{equation*}
 \forall X(X\in C\leftrightarrow(X\subseteq\omega\times A\land\langle 0,a\rangle\in X\land\forall n\forall y(\langle n,y\rangle\in X\to\langle n^+,F(y)\rangle\in X)))
 \end{equation*}
-where existence follows by separation, with $\mathscr P(\omega\times A)$ as a bounding set. We propose that $h=\bigcup C$ is the desired function.\\
+where existence follows by separation, with $\mathscr P(\omega\times A)$ as a bounding set. We propose that $h=\bigcap C$ is the desired function.\\
 \indent First we prove a few facts. We first show $C$ is nonempty; we show $\omega\times A\in C$. We have $\omega\times A\subseteq\omega\times A$. Since $0=\emptyset\in\omega$ and $a\in A$, we also
 know $\langle 0,a\rangle\in\omega\times A$. Let $n$ and $y$ be arbitrary such that $\langle n,y\rangle\in\omega\times A$.
 Since $\omega$ is inductive, $n^+\in\omega$. Since $y\in A$ and $F:A\to A$ we also have $F(y)\in A$. It follows that $\langle n^+,F(y)\rangle\in\omega\times A$ and by definition
 $\omega\times A\in C$, so $C$ is nonempty.\\
-\indent Next we show $h\in C$.
-
-
-
-
+\indent Next we show $h\in C$. Let arbitrary $x\in h=\bigcap C$. Since $C$ is nonempty there exists $D\in C$, and it follows that $x\in D$. So since by definition $D\subseteq\omega\times A$, 
+$x\in\omega\times A$ and $h\subseteq\omega\times A$. Next letting arbitrary $D\in C$, by definition $\langle 0,a\rangle\in D$. So $\langle 0,a\rangle\in\bigcap C=h$.
+Let $n$ and $y$ be arbitrary and suppose $\langle n,y\rangle\in h$. Then $\langle n,y\rangle\in\bigcap C$. Let arbitrary $D\in C$. Then $\langle n,y\rangle\in D$. Since $D\in C$ 
+by definition $\langle n^+,F(y)\rangle\in D$. It follows that
+$\langle n^+,F(y)\rangle\in\bigcap C=h$ and $h\in C$.\\
+(next page)\newpage
+Next we show $\forall X\in C(h\subseteq X)$. Letting arbitrary $X\in C$ and $x\in h$. Then $x\in\bigcap C$ and by definition $x\in X$. So $h\subseteq X$.\\
+\indent Finally we show
+\begin{align*}
+\forall n\forall y((&\langle n,y\rangle\in h\land\langle n,y\rangle\neq\langle 0,a\rangle)\\
+&\to\exists m\exists u(\langle m,u\rangle\in h\land\langle n,y\rangle=\langle m^+,F(u)\rangle))
+\end{align*}
+Let $n$ and $y$ be arbitrary. Suppose $\langle n,y\rangle\in h$ and $\langle n,y\rangle\neq\langle 0,a\rangle$. Suppose for contradiction that the implication we are trying to show were untrue. 
+Then
+\begin{equation*}
+\forall m\forall u(\langle m,u\rangle\in h\to\langle n,y\rangle\neq\langle m^+,F(u)\rangle)
+\end{equation*}
+We can show $h-\{\langle n,y\rangle\}\in C$. We know $h\in C$ so $h\subseteq\omega\times A$ and $h-\{\langle n,y\rangle\}\subseteq\omega\times A$. 
+Since $h\in C$ we know $\langle 0,a\rangle\in h$. This and $\langle 0,a\rangle\neq\langle n,y\rangle$ implies $\langle 0,a\rangle\in h-\{\langle n,y\rangle\}$. 
+Let $m$ and $u$ be arbitrary such that $\langle m,u\rangle\in h-\{\langle n,y\rangle\}$. 
+By our assumption for contradiction $\langle n,y\rangle\neq\langle m^+,F(u)\rangle$.
+Since $h\in C$ and we have $\langle m^+,F(u)\rangle\in h$, so $\langle m^+,F(u)\rangle\in h-\{\langle n,y\rangle\}$ and $h-\{\langle n,y\rangle\}\in C$. We just showed
+$\forall X\in C(h\subseteq X)$. This implies $h\subseteq h-\{\langle n,y\rangle\}$.
+Since $\langle n,y\rangle\in h$, this is a contradiction.\\
+\indent Now we start proving $h:\omega\to A$. We define $G$ where
+\begin{equation*}
+\forall x(x\in G\leftrightarrow x\in\omega\land\exists!z\in A(\langle x,z\rangle\in h))
+\end{equation*}
+and show that $G$ is inductive. We know $h\in C$ so $\langle 0,a\rangle\in h$. Let $a'$ be arbitrary such that $\langle 0,a'\rangle\in h$. Suppose for contradiction that $a\neq a'$.
+Then $\langle 0,a\rangle\neq\langle 0,a'\rangle$, where as per just proved, there exists $m,u$, such that $\langle m,u\rangle\in h$ and $\langle 0,a'\rangle=\langle m^+,F(u)\rangle$. 
+Since $h\in C$ we have $\langle m,u\rangle\in\omega\times A$.
+We then have $0=m^+=\sigma(m)$, which is a contradiction since $0\notin\text{ran}(\sigma)$.
+So $a=a'$ and by definition $\emptyset=0\in G$.\\
+\indent Now let arbitrary $g\in G$. It follows that $g\in\omega$ and that there exists unique $x\in A$ where $\langle g,x\rangle\in h$.
+Since $\omega$ is inductive $g^+\in\omega$. Since $h\in C$ by definition $\langle g^+,F(x)\rangle\in h$, where by definition $F(x)\in A$. Let $x'$ be arbitrary such that 
+$\langle g^+,x'\rangle\in h$. Since $g^+=\sigma(g)$, $g^+\neq0$ so $\langle g^+,x'\rangle\neq\langle 0,a\rangle$. 
+There then exists $m,u$ such that $\langle m,u\rangle\in h$ and $\langle g^+,x'\rangle=\langle m^+,F(u)\rangle$, implying $x'=F(u)$. Since $h\in C$ we also have 
+$\langle m,u\rangle\in\omega\times A$.
+Since $\sigma$ is injective and $\sigma(g)=g^+=m^+=\sigma(m)$, we have $g=m$ and therefore
+$\langle g,u\rangle\in h$. Since $x$ is unique we then have $x=u$ and $x'=F(u)=F(x)$. By definition it follows that $g^+\in G$ and that $G$ is inductive. By the induction principle $G=\omega$.\\
+\indent For functionality let arbitrary $x\in\text{dom}(h)$. There exists $y$ such that $\langle x,y\rangle\in h$. Let $y'$ be arbitrary such that $\langle x,y'\rangle\in h$. 
+Since $h\in C$ we have $h\subseteq\omega\times A$ and 
+$\langle x,y\rangle,\langle x,y'\rangle\in\omega\times A$. Since $\omega=G$, it follows by definition that $y=y'$.\\
+(next page)\newpage
+\indent Next the domain bound dom$(h)=\omega$. First let arbitrary $x\in\text{dom}(h)$, then there exists $y$ where $\langle x,y\rangle\in h$. Since $h\in C$ it follows that 
+$h\subseteq\omega\times A$ and $\langle x,y\rangle\in\omega\times A$. So $x\in\omega$.
+Next let arbitrary $x\in\omega$. Since $\omega=G$ there exists $y\in A$ such that $\langle x,y\rangle\in h$. So $x\in\text{dom}(h)$.\\
+\indent For the range bound ran$(h)\subseteq A$. Let arbitrary $y\in\text{ran}(h)$, there exists $x$ where $\langle x,y\rangle\in h$. Since $h\in C$ it follows that 
+$h\subseteq\omega\times A$ and $\langle x,y\rangle\in\omega\times A$. So $y\in A$.\\
+\indent For the other two requirements, it follows from $h\in C$ that $\langle 0,a\rangle\in h$.
+Let arbitrary $n\in\omega$. Since $h:\omega\to A$, $h(n)$ exists, where since $h\in C$ 
+$\langle n,h(n)\rangle\in h$ implies $\langle n^+,F(h(n))\rangle\in h$. So $h(n^+)=F(h(n))$.
 \end{proof}
+\begin{theorem}
+
+
+\end{theorem}
+
 
 
 
