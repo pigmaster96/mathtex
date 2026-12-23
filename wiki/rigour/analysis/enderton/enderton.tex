@@ -2142,7 +2142,7 @@ By forming the set
 \{n\in\omega\mid\_\_n\_\_\}
 \end{equation*}
 and showing that it is inductive, the proof is complete.
-\begin{theorem}
+\begin{theorem}\label{successor}
 Every natural number except 0 is the successor of some natural number.
 \end{theorem}
 \begin{proof}
@@ -2401,9 +2401,71 @@ Let arbitrary $n\in\omega$. Since $h:\omega\to A$, $h(n)$ exists, where since $h
 $\langle n,h(n)\rangle\in h$ implies $\langle n^+,F(h(n))\rangle\in h$. So $h(n^+)=F(h(n))$.
 \end{proof}
 \begin{theorem}
-
-
+Let $\langle N,S,e\rangle$ be a Peano system. Then $\langle\omega,\sigma,0\rangle$ is isomorphic to $\langle N,S,e\rangle$, meaning there exists a one-to-one and onto function from $\omega$ to $N$
+that preserves the successor operation
+\begin{equation*}
+\forall n\in\omega(h(\sigma(n))=S(h(n)))
+\end{equation*}
+and the zero element
+\begin{equation*}
+h(0)=e
+\end{equation*}
 \end{theorem}
+\begin{proof}
+Given an arbitrary peano system $\langle N,S,e\rangle$, we want to show
+there exists bijective $h:\omega\to N$ such that $h(0)=e$ and $\forall n\in\omega(h(\sigma(n))=S(h(n)))$.\\
+\indent Since $\langle N,S,e\rangle$ is a peano system, by definition $S:N\to N$ and $e\in N$. So
+by the recursion theorem there exists unique $h:\omega\to N$ such that $h(0)=e$ and 
+$\forall n\in\omega(h(\sigma(n))=S(h(n)))$. All that remains is to show that $h$ is bijective.\\
+\indent First surjectivity. We want to show $\text{ran}(h)=N$. Since $\langle N,S,e\rangle$ is a peano system we know
+\begin{equation*}
+\forall A((A\subseteq N\land e\in A\land\forall a\in A(S(a)\in A))\to A=N)
+\end{equation*}
+Since $h:\omega\to N$ we already know ran$(h)\subseteq N$. We know $h(0)=e$ so $e\in\text{ran}(h)$.
+Let arbitrary $b\in\text{ran}(h)$. Then there exists $a$ such that $\langle a,b\rangle\in h$. By definition $b\in N$.
+We have $S(b)=S(h(a))=h(\sigma(a))$. So $S(b)\in\text{ran}(h)$. It follows from $\langle N,S,e\rangle$ being a peano system that ran$(h)=N$.\\
+\indent Next injectivity. Defining $T$, where
+\begin{equation*}
+\forall x(x\in T\leftrightarrow(x\in\omega\land\forall m\in\omega(m\neq x\to h(m)\neq h(x))))
+\end{equation*}
+First to show $\emptyset\in T$, we know $\emptyset\in\omega$. Letting arbitrary $m\in\omega$ and supposing that $m\neq 0$, it follows by theorem \ref{successor} that there exists
+$n\in\omega$ such that $m=n^+$. By definition $h(m)=h(\sigma(n))=S(h(n))$. Since $h(0)=e$, where
+by definition $e\notin\text{ran}(S)$, we have $h(m)=S(h(n))\neq e=h(0)$. So $\emptyset=0\in T$.\\
+(next page)\newpage
+\indent Next let arbitrary $g\in T$, which implies $g\in\omega$ and $\forall m\in\omega(m\neq g\to h(m)\neq h(g))$. Since $\omega$ is inductive $g^+\in\omega$. 
+Let $m\in\omega$ be arbitrary and suppose $h(m)=h(g^+)$. We know $h(0)=e$ where $e\notin\text{ran}(S)$ so since $h(m)=h(g^+)=S(h(g))$ we have $h(m)\in\text{ran}(S)$ and $h(m)\neq e=h(0)$, which implies $m\neq0$.
+By theorem \ref{successor} there then exists $n\in\omega$ such that $m=n^+$. So $h(m)=h(n^+)=S(h(n))$. We know $h(m)=S(h(g))$, so by injectivity of $S$ we have $h(g)=h(n)$, and by the inductive 
+hypothesis we have $g=n$. So $m=\sigma(n)=\sigma(g)=g^+$. By the induction principle it follows that $T=\omega$.\\
+\indent Let arbitrary $x_1,x_2\in\text{dom}(h)$ and suppose $h(x_1)=h(x_2)$. Since $h:\omega\to N$ we have $x_1,x_2\in\omega$. 
+Since $\omega=T$ and $h(x_1)=h(x_2)$ it follows that $x_1=x_2$.
+\end{proof}
+\newpage
+
+\section{Arithmetic}
+\begin{theorem}
+There is a unique binary operation $+:\omega\times\omega\to\omega$ where for all $n,m\in\omega$
+\begin{itemize}
+\item $n+0=n$
+\item $n+m^+=(n+m)^+$
+\end{itemize}
+\end{theorem}
+\begin{proof}
+We want to show
+\begin{equation*}
+\exists!+(+:\omega\times\omega\to\omega\land\forall m\in\omega\forall n\in\omega(
++(\langle n,0\rangle)=n\land+(\langle n,m^+\rangle)=(\langle n,m\rangle)^+))
+\end{equation*}
+First uniqueness.
+
+
+
+
+
+
+\end{proof}
+
+
+
 
 
 
