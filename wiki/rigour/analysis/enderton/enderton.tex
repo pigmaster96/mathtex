@@ -2455,9 +2455,51 @@ We want to show
 \exists!+(+:\omega\times\omega\to\omega\land\forall m\in\omega\forall n\in\omega(
 +(\langle n,0\rangle)=n\land+(\langle n,m^+\rangle)=(\langle n,m\rangle)^+))
 \end{equation*}
-First uniqueness.
-
-
+First uniqueness. Let $+:\omega\times\omega\to\omega$ be arbitrary and suppose 
+$\forall n\in\omega\forall m\in\omega(+(\langle n,0\rangle)=n\land+(\langle n,m^+\rangle)=(+(\langle n,m\rangle))^+)$. Let
+$\oplus:\omega\times\omega\to\omega$ be arbitrary and suppose 
+$\forall n\in\omega\forall m\in\omega(\oplus(\langle n,0\rangle)=n\land\oplus(\langle n,m^+\rangle)=(\oplus(\langle n,m\rangle))^+)$. We define $G$ where
+\begin{equation*}
+\forall x(x\in G\leftrightarrow(x\in\omega\land\forall a\in\omega(+(\langle a,x\rangle)=\oplus(\langle a,x\rangle))))
+\end{equation*}
+and show that $G$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $a\in\omega$. We have $+(\langle a,0\rangle)=a=\oplus(\langle a,0\rangle)$, so by definition $\emptyset=0\in G$.\\
+\indent Let arbitrary $g\in G$. Then by definition $g\in\omega$ and $\forall a\in\omega(+(\langle a,g\rangle)=\oplus(\langle a,g\rangle))$. Since $\omega$ is inductive $g^+\in\omega$. 
+Let arbitrary $a\in\omega$. We have 
+\begin{equation*}
++(\langle a,g^+\rangle)=(+(\langle a,g\rangle))^+=(\oplus(\langle a,g\rangle))^+=\oplus(\langle a,g^+\rangle)
+\end{equation*}
+So $g^+\in\omega$, and by the inductive principle $G=\omega$.\\
+\indent Letting arbitrary $\langle\langle a,b\rangle,c\rangle\in +$, since $+:\omega\times\omega\to\omega$, $\langle\langle a,b\rangle,c\rangle\in(\omega\times\omega)\times\omega$ and 
+since $\omega=G$.
+$b\in G$ and $c=+(\langle a,b\rangle)=\oplus(\langle a,b\rangle)$, so $\langle\langle a,b\rangle,c\rangle\in\oplus$. 
+Letting arbitrary $\langle\langle a,b\rangle,c\rangle\in\oplus$, an identical argument shows 
+$\langle\langle a,b\rangle,c\rangle\in +$. By extensionality $+=\oplus$.\\
+\indent Next existence. By the recursion theorem we know
+\begin{equation*}
+\forall n\in\omega\exists!(h:\omega\to\omega\land h(0)=n\land\forall m(h(m^+)=(h(m))^+))
+\end{equation*}
+We define $+$ as
+\begin{align*}
+\forall z(z\in&+\leftrightarrow\exists a\in\omega\exists b\in\omega\exists h(h:\omega\to\omega\land h(0)=a\\
+&\land\forall m\in\omega(h(m^+)=(h(m))^+)\land\exists c\in\omega(\langle b,c\rangle\in h\land z=\langle\langle a,b\rangle,c\rangle)))
+\end{align*}
+which exists by separation on $(\omega\times\omega)\times\omega$.\\
+(next page)\newpage
+First functionality. Let $x\in\text{dom}(+)$. Then there exists $y$ such that $\langle x,y\rangle\in+$ so there exists $a,b,c\in\omega$ and $h:\omega\to\omega$ where
+$h(0)=a$, $\langle b,c\rangle\in h$ and $\langle x,y\rangle=\langle\langle a,b\rangle,c\rangle$.
+Let $y'$ be arbitrary such that $\langle x,y'\rangle\in +$, so there exists $a_0,b_0,c_0\in\omega$ and $f:\omega\to\omega$ where
+$f(0)=a_0$, $\langle b_0,c_0\rangle\in f$ and $\langle x,y'\rangle=\langle\langle a_0,b_0\rangle,c_0\rangle$. We have $\langle a,b\rangle=x=\langle a_0,b_0\rangle$, and
+\begin{equation*}
+y=c=h(b)=h(b_0)=f(b_0)=c_0=y'
+\end{equation*}
+\indent Next the domain bound dom$(+)=\omega\times\omega$. 
+Let arbitary $x\in\text{dom}(+)$. There exists $y$ such that $\langle x,y\rangle\in+$. By definition there exists $a,b\in\omega$ where $x=\langle a,b\rangle$, so $x\in\omega\times\omega$.
+Next let arbitrary $x\in\omega\times\omega$. Then there exists $a,b\in\omega$ where $x=\langle a,b\rangle$. Since $a\in\omega$, by the recursion theorem there
+exists $h:\omega\to\omega$ where $h(0)=a$, and $\forall m\in\omega(h(m^+)=(h(m))^+)$. 
+Since $b\in\omega$, $h(b)$ is defined. By definition $\langle\langle a,b\rangle,h(b)\rangle\in+$, so $x=\langle a,b\rangle\in\text{dom}(+)$. For the range bound let arbitrary $y\in\text{ran}(+)$. 
+There then exists $x$ where $\langle x,y\rangle\in+$. So by definition there exists $c\in\omega$ where $y=c$, so $y\in\omega$.\\
+\indent Now we show that the desired properties hold.
 
 
 
