@@ -1783,7 +1783,7 @@ We start by showing
 \begin{equation*}
 \forall x\in\text{dom}\varphi\exists y(\langle x,y\rangle\in\varphi\land\forall y'(\langle x,y'\rangle\in\varphi\to y=y'))
 \end{equation*}
-Let $x$ be an arbitary element of dom$\varphi$. By definition there exists $y$ such that
+Let $x$ be an arbitrary element of dom$\varphi$. By definition there exists $y$ such that
 $\langle x,y\rangle\in\varphi$. Let $y'$ be arbitrary such that $\langle x,y'\rangle\in\varphi$.
 By definition we have $\forall a(a\in y\leftrightarrow xRa)$ and $\forall a(a\in y'\leftrightarrow xRa)$; it is then straightforward to show $\forall a(a\in y\leftrightarrow a\in y')$. 
 So by extensionality $y=y'$.\\
@@ -1959,7 +1959,7 @@ z\in \hat F\leftrightarrow&\exists a\exists b(z=\langle a,b\rangle\land\exists x
 \land\forall i(i\in a_1\leftrightarrow yRi))\\
 &\land\exists b_0(\langle\langle x,y\rangle,b_0\rangle\in F\land\forall i(i\in b\leftrightarrow b_0Ri))))
 \end{align*}
-Now we prove functionality. Let $z_0$ be an arbitrary element of dom$\hat F$. Then by definition there exists $z_1$ such that $z_0\hat Fz_1$. Let $z_2$ be arbitary and suppose that $z_0\hat Fz_2$.
+Now we prove functionality. Let $z_0$ be an arbitrary element of dom$\hat F$. Then by definition there exists $z_1$ such that $z_0\hat Fz_1$. Let $z_2$ be arbitrary and suppose that $z_0\hat Fz_2$.
 Since $\langle z_0,z_1\rangle\in\hat F$, by definition there exists $x_1,y_1\in A$, and there exists $a_0,a_1$ such that $z_0=\langle a_0,a_1\rangle$, $\forall i(i\in a_0\leftrightarrow x_1Ri)$,
 and $\forall i(i\in a_1\leftrightarrow y_1Ri)$. There also exists $b_0$ such that $F(\langle x_1,y_1\rangle)=b_0$ and $\forall i(i\in z_1\leftrightarrow b_0Ri)$. 
 Similarly, since $\langle z_0,z_2\rangle\in\hat F$, there exists $x_2,y_2\in A$, and there exists $a_0',a_1'$ such that $z_0=\langle a_0',a_1'\rangle$, $\forall i(i\in a_0'\leftrightarrow x_2Ri)$,
@@ -2451,10 +2451,11 @@ There is a unique binary operation $+:\omega\times\omega\to\omega$ where for all
 \end{theorem}
 \begin{proof}
 We want to show
-\begin{equation*}
-\exists!+(+:\omega\times\omega\to\omega\land\forall m\in\omega\forall n\in\omega(
-+(\langle n,0\rangle)=n\land+(\langle n,m^+\rangle)=(\langle n,m\rangle)^+))
-\end{equation*}
+\begin{align*}
+\exists!+(+:\omega\times\omega\to\omega\land&\forall m\in\omega\forall n\in\omega(
++(\langle n,0\rangle)=n\\
+&\land+(\langle n,m^+\rangle)=(+(\langle n,m\rangle))^+))
+\end{align*}
 First uniqueness. Let $+:\omega\times\omega\to\omega$ be arbitrary and suppose 
 $\forall n\in\omega\forall m\in\omega(+(\langle n,0\rangle)=n\land+(\langle n,m^+\rangle)=(+(\langle n,m\rangle))^+)$. Let
 $\oplus:\omega\times\omega\to\omega$ be arbitrary and suppose 
@@ -2469,7 +2470,7 @@ Let arbitrary $a\in\omega$. We have
 \begin{equation*}
 +(\langle a,g^+\rangle)=(+(\langle a,g\rangle))^+=(\oplus(\langle a,g\rangle))^+=\oplus(\langle a,g^+\rangle)
 \end{equation*}
-So $g^+\in\omega$, and by the inductive principle $G=\omega$.\\
+So $g^+\in G$, and by the induction principle $G=\omega$.\\
 \indent Letting arbitrary $\langle\langle a,b\rangle,c\rangle\in +$, since $+:\omega\times\omega\to\omega$, $\langle\langle a,b\rangle,c\rangle\in(\omega\times\omega)\times\omega$ and 
 since $\omega=G$.
 $b\in G$ and $c=+(\langle a,b\rangle)=\oplus(\langle a,b\rangle)$, so $\langle\langle a,b\rangle,c\rangle\in\oplus$. 
@@ -2477,7 +2478,7 @@ Letting arbitrary $\langle\langle a,b\rangle,c\rangle\in\oplus$, an identical ar
 $\langle\langle a,b\rangle,c\rangle\in +$. By extensionality $+=\oplus$.\\
 \indent Next existence. By the recursion theorem we know
 \begin{equation*}
-\forall n\in\omega\exists!(h:\omega\to\omega\land h(0)=n\land\forall m(h(m^+)=(h(m))^+))
+\forall n\in\omega\exists!h(h:\omega\to\omega\land h(0)=n\land\forall m(h(m^+)=(h(m))^+))
 \end{equation*}
 We define $+$ as
 \begin{align*}
@@ -2489,23 +2490,45 @@ which exists by separation on $(\omega\times\omega)\times\omega$.\\
 First functionality. Let $x\in\text{dom}(+)$. Then there exists $y$ such that $\langle x,y\rangle\in+$ so there exists $a,b,c\in\omega$ and $h:\omega\to\omega$ where
 $h(0)=a$, $\langle b,c\rangle\in h$ and $\langle x,y\rangle=\langle\langle a,b\rangle,c\rangle$.
 Let $y'$ be arbitrary such that $\langle x,y'\rangle\in +$, so there exists $a_0,b_0,c_0\in\omega$ and $f:\omega\to\omega$ where
-$f(0)=a_0$, $\langle b_0,c_0\rangle\in f$ and $\langle x,y'\rangle=\langle\langle a_0,b_0\rangle,c_0\rangle$. We have $\langle a,b\rangle=x=\langle a_0,b_0\rangle$, and
+$f(0)=a_0$, $\langle b_0,c_0\rangle\in f$ and $\langle x,y'\rangle=\langle\langle a_0,b_0\rangle,c_0\rangle$. We have $\langle a,b\rangle=x=\langle a_0,b_0\rangle$. Since 
+by the recursion theorem $h$ is unique, $h=f$. So
 \begin{equation*}
 y=c=h(b)=h(b_0)=f(b_0)=c_0=y'
 \end{equation*}
 \indent Next the domain bound dom$(+)=\omega\times\omega$. 
-Let arbitary $x\in\text{dom}(+)$. There exists $y$ such that $\langle x,y\rangle\in+$. By definition there exists $a,b\in\omega$ where $x=\langle a,b\rangle$, so $x\in\omega\times\omega$.
+Let arbitrary $x\in\text{dom}(+)$. There exists $y$ such that $\langle x,y\rangle\in+$. By definition there exists $a,b\in\omega$ where $x=\langle a,b\rangle$, so $x\in\omega\times\omega$.
 Next let arbitrary $x\in\omega\times\omega$. Then there exists $a,b\in\omega$ where $x=\langle a,b\rangle$. Since $a\in\omega$, by the recursion theorem there
 exists $h:\omega\to\omega$ where $h(0)=a$, and $\forall m\in\omega(h(m^+)=(h(m))^+)$. 
 Since $b\in\omega$, $h(b)$ is defined. By definition $\langle\langle a,b\rangle,h(b)\rangle\in+$, so $x=\langle a,b\rangle\in\text{dom}(+)$. For the range bound let arbitrary $y\in\text{ran}(+)$. 
 There then exists $x$ where $\langle x,y\rangle\in+$. So by definition there exists $c\in\omega$ where $y=c$, so $y\in\omega$.\\
 \indent Now we show that the desired properties hold.
-
-
-
-
+Let arbitrary $n,m\in\omega$. Since $0=\emptyset\in\omega$, $\langle n,0\rangle\in\omega\times\omega$ and $+(\langle n,0\rangle)$ is defined. By definition there then exists $a,b,c\in\omega$ where
+$\langle\langle n,0\rangle,+(\langle n,0\rangle)\rangle=\langle\langle a,b\rangle,c\rangle$, and 
+$h:\omega\to\omega$ where $h(0)=a=n$ and $c=h(b)$, so
+\begin{equation*}
++(\langle n,0\rangle)=c=h(b)=h(0)=n
+\end{equation*}
+\indent $+(\langle n,m\rangle)$ and $+(\langle n,m^+\rangle)$ are also defined. 
+By definition there exists $a,b,c\in\omega$ where
+$\langle\langle n,m^+\rangle,+(\langle n,m^+\rangle)\rangle=\langle\langle a,b\rangle,c\rangle$, and
+$h:\omega\to\omega$ where $h(0)=a=n$, $\forall k\in\omega(h(k^+)=(h(k))^+)$, and $\langle m^+,+(\langle n,m^+\rangle)\rangle=\langle b,c\rangle\in h$. So
+\begin{equation*}
++(\langle n,m^+\rangle)=h(m^+)=(h(m))^+
+\end{equation*}
+By definition there also exists $a_0,b_0,c_0\in\omega$ where
+$\langle\langle n,m\rangle,+(\langle n,m\rangle)\rangle=\langle\langle a_0,b_0\\\rangle,c_0\rangle$, and
+$f:\omega\to\omega$ where $f(0)=a_0=n$, $\forall k\in\omega(f(k^+)=(f(k))^+)$, and $\langle m,+(\langle n,m\rangle)\rangle=\langle b_0,c_0\rangle\in f$. By the recursion theorem $h$ is unique.
+So $f=h$ and
+\begin{equation*}
+(h(m))^+=(f(m))^+=(+(\langle n,m\rangle))^+
+\end{equation*}
+So $+(\langle n,m^+\rangle)=(+(\langle n,m\rangle))^+$.
 \end{proof}
+\newpage
+\begin{theorem}
 
+
+\end{theorem}
 
 
 
