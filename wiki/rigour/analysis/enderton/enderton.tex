@@ -2524,11 +2524,89 @@ So $f=h$ and
 \end{equation*}
 So $+(\langle n,m^+\rangle)=(+(\langle n,m\rangle))^+$.
 \end{proof}
+\noindent(next page)
 \newpage
 \begin{theorem}
-
-
+There exists a unique binary operation $\cdot:\omega\times\omega\to\omega$ where for all $n,m\in\omega$
+\begin{itemize}
+\item $n\cdot0=0$
+\item $n\cdot m^+=n\cdot m+n$
+\end{itemize}
 \end{theorem}
+\begin{proof}
+We want to show
+\begin{equation*}
+\exists!\cdot(\cdot:\omega\times\omega\to\omega\land\forall n\in\omega\forall m\in\omega(\cdot(\langle n,0\rangle)=0\land\cdot(\langle n,m^+\rangle)=+(\langle\cdot(\langle n,m\rangle),n\rangle)))
+\end{equation*}
+We start with uniqueness.
+Let $\cdot:\omega\times\omega\to\omega$ be arbitrary where 
+$\forall n\in\omega\forall m\in\omega(\cdot(\langle n,0\rangle)=0\land\cdot(\langle n,m^+\rangle)=+(\langle\cdot(\langle n,m\rangle),n\rangle))$. 
+Let $\odot:\omega\times\omega\to\omega$ be arbitrary where 
+$\forall n\in\omega\forall m\in\omega(\odot(\langle n,0\rangle)=0\land\odot(\langle n,m^+\rangle)=+(\langle\odot(\langle n,m\rangle),n\rangle))$. We can define $G$ where
+\begin{equation*}
+\forall z(z\in G\leftrightarrow(z\in\omega\land\forall n\in\omega(\cdot(\langle n,z\rangle)=\odot(\langle n,z\rangle))))
+\end{equation*}
+which exists by separation on $\omega$. We show $G$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let $n\in\omega$ be arbitrary. We have
+$\cdot(\langle n,0\rangle)=0=\odot(\langle n,0\rangle)$, so $\emptyset=0\in G$.
+Next let arbitrary $g\in G$. Then $g\in\omega$ and $\forall n\in\omega(\cdot(\langle n,g\rangle)=\odot(\langle n,g\rangle))$.
+Since $\omega$ is inductive $g^+\in\omega$. Let $n\in\omega$ be arbitrary. We have
+\begin{equation*}
+\cdot(\langle n,g^+\rangle)=+(\langle\cdot(\langle n,g\rangle),n\rangle)=+(\langle\odot(\langle n,g\rangle),n\rangle)=\odot(\langle n,g^+\rangle)
+\end{equation*}
+so $g^+\in G$ and $G$ is inductive. By the induction principle $G=\omega$.\\
+\indent Let arbitrary $\langle\langle x,y\rangle,z\rangle\in\cdot$. Since $\cdot:\omega\times\omega\to\omega$ it follows that 
+$\langle\langle x,y\rangle,z\rangle\in(\omega\times\omega)\times\omega$.
+Then $y\in\omega=G$ and $z=\cdot(\langle x,y\rangle)=\odot(\langle x,y\rangle)$. So 
+$\langle\langle x,y\rangle,z\rangle\in\odot$. Letting arbitrary $\langle\langle x,y\rangle,z\rangle\in\odot$, a similar argument shows 
+$\langle\langle x,y\rangle,z\rangle\in\cdot$. So $\cdot=\odot$ by extensionality.\\
+\indent For existence, we first prove the existence of a unique function for each natural:
+\begin{equation*}
+\forall q\in\omega\exists!h(\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,q\rangle)\rangle))\land h:\omega\to\omega)
+\end{equation*}
+Let $q\in\omega$ be arbitrary. First for uniqueness, letting $h$ and $h'$ be arbitrary where
+$\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,q\rangle)\rangle))$ and 
+$\forall z(z\in h'\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,q\rangle)\rangle))$, it follows that both $h$ and $h'$ are defined by the same condition
+and are therefore equal by extensionality.\\
+\indent It remains to show such a $h$ exists. By separation on $\omega\times\omega$ there exists $h$ where
+$\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,q\rangle)\rangle))$. It remains to show $h:\omega\to\omega$. 
+First the domain bound. Let arbitrary $x\in\text{dom}(h)$. Then there exists $y$ where $\langle x,y\rangle\in h$, and by definition there exists $n\in\omega$ where $x=n$, so $x\in\omega$.
+Next let arbitrary $x\in\omega$. Since $q\in\omega$ and $+:\omega\times\omega\to\omega$, $+(\langle x,q\rangle)\in\omega$ is defined. By definition $\langle x,+(\langle x,q\rangle)\rangle\in h$, so 
+$x\in\text{dom}(h)$ and $\text{dom}(h)=\omega$. For the range bound let arbitrary $y\in\text{ran}(h)$. Then there exists $n\in\omega$ where $y=+(\langle n,q\rangle)$. Since $+:\omega\times\omega\to\omega$,
+$y\in\omega$.\\
+(next page)\newpage
+\indent For functionality, let arbitrary $x\in\text{dom}(h)$. Then there exists $y$ where $\langle x,y\rangle\in h$. By definition there exists $n\in\omega$
+where $\langle x,y\rangle=\langle n,+(\langle n,q\rangle)\rangle$. Let $y'$ be arbitrary where $\langle x,y'\rangle\in h$. Then there exists $n'\in\omega$ where
+$\langle x,y'\rangle=\langle n',+(\langle n',q\rangle)\rangle$.
+It follows that $n=x=n'$ and $y=+(\langle n,q\rangle)=+(\langle n',q\rangle)=y'$.\\
+\indent We just showed
+\begin{equation*}
+\forall q\in\omega\exists!h(\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,q\rangle)\rangle))\land h:\omega\to\omega)
+\end{equation*}
+By the recursion theorem, since $0\in\omega$, we have
+\begin{equation*}
+\forall h((h:\omega\to\omega)\to\exists!g(g:\omega\to\omega\land g(0)=0\land\forall m\in\omega(g(m^+)=h(g(m)))))
+\end{equation*}
+Now we define $\cdot$ as the set where
+\begin{align*}
+\forall z(z\in\cdot&\leftrightarrow\exists a\in\omega\exists b\in\omega\exists 
+h(h:\omega\to\omega\land\\
+&\forall z_0(z_0\in h\leftrightarrow z_0\in\omega\times\omega\land\exists n\in\omega(z_0=\langle n,+(\langle n,a\rangle)\rangle))\\
+&\land\exists g(g:\omega\to\omega\land g(0)=0\land\forall m\in\omega(g(m^+)=h(g(m)))\\
+&\land\exists c\in\omega(\langle b,c\rangle\in g\land\langle\langle a,b\rangle,c\rangle=z))))
+\end{align*}
+where existence follows from separation on $(\omega\times\omega)\times\omega$.
+
+
+
+
+
+
+\end{proof}
+
+
+
+
 
 
 
