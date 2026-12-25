@@ -2595,14 +2595,59 @@ h(h:\omega\to\omega\land\\
 &\land\exists g(g:\omega\to\omega\land g(0)=0\land\forall m\in\omega(g(m^+)=h(g(m)))\\
 &\land\exists c\in\omega(\langle b,c\rangle\in g\land\langle\langle a,b\rangle,c\rangle=z))))
 \end{align*}
-where existence follows from separation on $(\omega\times\omega)\times\omega$.
-
-
-
-
-
-
+where existence follows from separation on $(\omega\times\omega)\times\omega$.\\
+\indent First we show $\cdot:\omega\times\omega\to\omega$. For the domain bound first let arbitrary $x\in\text{dom}(\cdot)$. There exists $y$ where $\langle x,y\rangle\in\cdot$. 
+By definition there exists $a,b\in\omega$ where $x=\langle a,b\rangle$. So $x\in\omega\times\omega$. Next let arbitrary $x\in\omega\times\omega$.
+There then exists $a,b\in\omega$ where $x=\langle a,b\rangle$. Since $a\in\omega$, as previously shown there exists $h:\omega\to\omega$ where 
+$\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,a\rangle)\rangle))$. 
+It further follows by the recursion theorem that there exists $g:\omega\to\omega$ where $g(0)=0$ and $\forall m\in\omega(g(m^+)=h(g(m)))$. It follows that 
+$\langle\langle a,b\rangle,g(b)\rangle\in\cdot$, so $x=\langle a,b\rangle\in\text{dom}(\cdot)$ and $\text{dom}(\cdot)=\omega\times\omega$.\\
+\indent For the range bound let arbitrary $y\in\text{ran}(\cdot)$. There exists $x$ where $\langle x,y\rangle\in\cdot$, so by definition there exists $c\in\omega$ where $y=c$. So $y\in\omega$.\\
+\indent Finally functionality. Let arbitrary $x\in\text{dom}(\cdot)$. There exists $y$ where $\langle x,y\rangle\in\cdot$. By definition there then exists $a,b,c\in\omega$ where 
+$\langle x,y\rangle=\langle\langle a,b\rangle,c\rangle$, $h$ where $h:\omega\to\omega$ and 
+$\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,a\rangle)\rangle))$, and $g$ where $g:\omega\to\omega$, $g(0)=0$, 
+$\forall m\in\omega(g(m^+)=h(g(m)))$, and $\langle b,c\rangle\in g$. Let $y'$ be arbitrary and
+suppose $\langle x,y'\rangle\in\cdot$.
+Similarly, by definition there exists $a',b',c'\in\omega$ where 
+$\langle x,y'\rangle=\langle\langle a',b'\rangle,c'\rangle$, $h'$ where $h':\omega\to\omega$ and 
+$\forall z(z\in h'\leftrightarrow z\in\omega\times\omega\land\exists n\in\omega(z=\langle n,+(\langle n,a'\rangle)\rangle))$, and $g'$ where $g':\omega\to\omega$, $g'(0)=0$, 
+$\forall m\in\omega(g'(m^+)=h'(g'(m)))$, and $\langle b',c'\rangle\in g'$. We have
+$\langle a,b\rangle=x=\langle a',b'\rangle$ so $a=a'$. Since $h$ is unique it follows that $h=h'$. Then since $g$ is unique we have $g=g'$. So
+\begin{equation*}
+y=c=g(b)=g'(b)=g'(b')=c'=y'
+\end{equation*}
+(next page)\newpage
+\indent Now to prove the two desired properties. That is,
+\begin{equation*}
+\forall n\in\omega\forall m\in\omega(\cdot(\langle n,0\rangle)=0\land\cdot(\langle n,m^+\rangle)=+(\langle\cdot(\langle n,m\rangle),n\rangle))
+\end{equation*}
+Let arbitrary $n,m\in\omega$. We know $0=\emptyset\in\omega$, so since $\cdot:\omega\times\omega\to\omega$, $\cdot(\langle n,0\rangle)$ is defined. 
+By definition there exists $a,b,c\in\omega$, where $\langle\langle a,b\rangle,c\rangle=\langle\langle n,0\rangle,\cdot(\langle n,0\rangle)\rangle$, and $g$ 
+where $g:\omega\to\omega$, $g(0)=0$, and $\langle b,c\rangle\in g$. It follows that
+\begin{equation*}
+\cdot(\langle n,0\rangle)=c=g(b)=g(0)=0
+\end{equation*}
+\indent Now the other property. Since $\omega$ is inductive
+$m^+\in\omega$ and $\cdot(\langle n,m^+\rangle)$ is defined. By definition there exists $a,b,c\in\omega$ where 
+$\langle\langle a,b\rangle,c\rangle=\langle\langle n,m^+\rangle,\cdot(\langle n,m^+\\\rangle)\rangle$, $h$ where $h:\omega\to\omega$ and $\forall z(z\in h\leftrightarrow z\in\omega\times\omega\land\exists q\in\omega(z=\langle q,+(\langle q,a\rangle)\rangle))$, and $g$ where $g:\omega\to\omega$, $g(0)=0$, 
+$\forall m\in\omega(g(m^+)=h(g(m)))$, and $\langle b,c\rangle\in g$. We then have
+\begin{equation*}
+\cdot(\langle n,m^+\rangle)=c=g(b)=g(m^+)=h(g(m))=+(\langle g(m),n\rangle)
+\end{equation*}
+Where the last equality follows from $a=n$.
+$\cdot(\langle n,m\rangle)$ is also defined. Similarly by definition there exists $a',b',c'\in\omega$ where 
+$\langle\langle n,m\rangle,\cdot(\langle n,m\rangle)\rangle=\langle\langle a',b'\rangle,c'\rangle$, $h'$ where $h':\omega\to\omega$ and 
+$\forall z(z\in h'\leftrightarrow z\in\omega\times\omega\land\exists q\in\omega(z=\langle q,+(\langle q,a'\rangle)\rangle))$, and $g'$ where $g':\omega\to\omega$, $g'(0)=0$, 
+$\forall m\in\omega(g'(m^+)=h'(g'(m)))$, and $\langle b',c'\rangle\in g'$.
+Since $a'=n=a$ and $h$ is unique it follows that $h=h'$, and since $g$ is unique it also follows that $g=g'$. So $\cdot(\langle n,m\rangle)=c'=g'(b')=g(m)$, and
+\begin{equation*}
+\cdot(\langle n,m^+\rangle)=+(\langle g(m),n\rangle)=+(\langle\cdot(\langle n,m\rangle),n\rangle)\qedhere
+\end{equation*}
 \end{proof}
+\newpage
+
+\subsection{Properties}
+
 
 
 

@@ -37,3 +37,4 @@
 \contentsline {section}{\numberline {3.2}Peano's Postulates}{63}{}%
 \contentsline {section}{\numberline {3.3}Recursion on $\omega $}{67}{}%
 \contentsline {section}{\numberline {3.4}Arithmetic}{71}{}%
+\contentsline {subsection}{\numberline {3.4.1}Properties}{76}{}%
