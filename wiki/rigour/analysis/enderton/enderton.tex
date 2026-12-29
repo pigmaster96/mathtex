@@ -2647,9 +2647,81 @@ Since $a'=n=a$ and $h$ is unique it follows that $h=h'$, and since $g$ is unique
 \newpage
 
 \subsection{Properties}
+\begin{theorem}
+For all $m,n,p\in\omega$,
+\begin{enumerate}
+\item $m+(n+p)=(m+n)+p$\quad(Associative law for addition)
+\item $m+n=n+m$\quad(Commutative law for addition)
+\item $m\cdot(n+p)=m\cdot n+m\cdot p$\quad(Distributive law)
+\item $m\cdot(n\cdot p)=(m\cdot n)\cdot p$\quad(Associative law for multiplication)
+\item $m\cdot n=n\cdot m$\quad(Commutative law for multiplication)
+\end{enumerate}
+\end{theorem}
+\begin{proof}(1)
+We want to show
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(m+(n+p)=(m+n)+p)
+\end{equation*}
+We define
+\begin{equation*}
+A=\{p\in\omega\mid\forall m\in\omega\forall n\in\omega(m+(n+p)=(m+n)+p)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Letting arbitrary $m,n\in\omega$, we have
+\begin{equation*}
+m+(n+0)=m+n=(m+n)+0
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall m\in\omega\forall n\in\omega(m+(n+a)=(m+n)+a)$. Since $\omega$ is inductive we have $a^+\in\omega$. 
+Let arbitrary $m,n\in\omega$. We have
+\begin{align*}
+m+(n+a^+)&=m+(n+a)^+=(m+(n+a))^+\\
+&=((m+n)+a)^+=(m+n)+a^+
+\end{align*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle it follows that $A=\omega$.\\
+\indent Letting arbitrary $m,n,p\in\omega$, we have $p\in A$. By definition the desired result follows.
+\end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall n\in\omega(0+n=n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We define $A=\{n\in\omega\mid0+n=n\}$ which exists by separation. It suffices to show that $A$ is inductive.
+We know $0=\emptyset\in\omega$ and $0+0=0$, so $\emptyset=0\in A$.
+Let arbitrary $a\in A$. By definition $a\in\omega$ and $0+a=a$. Since $\omega$ is inductive $a^+\in\omega$. 
+We have $0+a^+=(0+a)^+=a^+$. So $a^+\in A$ and $A$ is inductive.
+\end{proof}
+\noindent(next page)\newpage
+\begin{lemma}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m^++n=(m+n)^+)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We define
+\begin{equation*}
+A=\{n\in\omega\mid\forall m\in\omega(m^++n=(m+n)^+)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Letting arbitrary $m\in\omega$ we have 
+\begin{equation*}
+m^++0=m^+=(m+0)^+
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall m\in\omega(m^++a=(m+a)^+)$.
+Since $\omega$ is inductive we have $a^+\in\omega$. Let arbitrary $m\in\omega$. We have
+\begin{equation*}
+m^++a^+=(m^++a)^+=((m+a)^+)^+=(m+a^+)^+
+\end{equation*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent Let arbitrary $m,n\in\omega$. We then have $n\in A$, where by definition the desired conclusion follows.
+\end{proof}
+\begin{proof}(2)
 
 
 
+\end{proof}
 
 
 
