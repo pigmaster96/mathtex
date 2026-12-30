@@ -2681,7 +2681,7 @@ m+(n+a^+)&=m+(n+a)^+=(m+(n+a))^+\\
 So $a^+\in A$ and $A$ is inductive. By the induction principle it follows that $A=\omega$.\\
 \indent Letting arbitrary $m,n,p\in\omega$, we have $p\in A$. By definition the desired result follows.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{n_property_lemma_1}
 \begin{equation*}
 \forall n\in\omega(0+n=n)
 \end{equation*}
@@ -2693,7 +2693,7 @@ Let arbitrary $a\in A$. By definition $a\in\omega$ and $0+a=a$. Since $\omega$ i
 We have $0+a^+=(0+a)^+=a^+$. So $a^+\in A$ and $A$ is inductive.
 \end{proof}
 \noindent(next page)\newpage
-\begin{lemma}
+\begin{lemma}\label{n_property_lemma_2}
 \begin{equation*}
 \forall m\in\omega\forall n\in\omega(m^++n=(m+n)^+)
 \end{equation*}
@@ -2718,10 +2718,200 @@ So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
 \indent Let arbitrary $m,n\in\omega$. We then have $n\in A$, where by definition the desired conclusion follows.
 \end{proof}
 \begin{proof}(2)
-
-
-
+We want to show
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m+n=n+m)
+\end{equation*}
+We define
+\begin{equation*}
+A=\{m\in\omega\mid\forall n\in\omega(m+n=n+m)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $n\in\omega$. We have
+\begin{equation*}
+0+n\overset{\ref{n_property_lemma_1}}{=}n=n+0
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall n\in\omega(a+n=n+a)$.
+Since $\omega$ is inductive we have $a^+\in\omega$. Let arbitrary $n\in\omega$.
+We have 
+\begin{equation*}
+a^++n\overset{\ref{n_property_lemma_2}}{=}(a+n)^+=(n+a)^+=n+a^+
+\end{equation*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent Let arbitrary $m,n\in\omega$. Then $m\in A$ and by definition the desired result follows.
 \end{proof}
+\noindent(next page)\newpage
+\begin{proof}(3)
+We want to show 
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(m\cdot(n+p)=m\cdot n+m\cdot p)
+\end{equation*}
+We define
+\begin{equation*}
+A=\{p\in\omega\mid\forall m\in\omega\forall n\in\omega(m\cdot(n+p)=m\cdot n+m\cdot p)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $m,n\in\omega$. We have
+\begin{equation*}
+m\cdot(n+0)=m\cdot n=m\cdot n+0=m\cdot n+m\cdot 0
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall m\in\omega\forall n\in\omega(m\cdot(n+a)=m\cdot n+m\cdot a)$. Since $\omega$ is inductive we have $a^+\in\omega$.
+Let arbitrary $m,n\in\omega$. Then
+\begin{align*}
+m\cdot(n+a^+)&=m\cdot(n+a)^+=m\cdot(n+a)+m=(m\cdot n+m\cdot a)+m\\
+&\overset{(1)}{=}m\cdot n+(m\cdot a+m)=m\cdot n+m\cdot a^+
+\end{align*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle it follows that $A=\omega$.\\
+\indent Letting arbitrary $m,n,p\in\omega$, we have $p\in A$. By definition the desired result follows.
+\end{proof}
+\begin{proof}(4)
+We want to show
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega((m\cdot n)\cdot p=m\cdot(n\cdot p))
+\end{equation*}
+We define 
+\begin{equation*}
+A=\{p\in\omega\mid\forall m\in\omega\forall n\in\omega((m\cdot n)\cdot p=m\cdot(n\cdot p))\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $m,n\in\omega$. We have
+\begin{equation*}
+(m\cdot n)\cdot0=0=m\cdot 0=m\cdot(n\cdot0)
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall m\in\omega\forall n\in\omega((m\cdot n)\cdot a=m\cdot(n\cdot a))$. Since $\omega$ is inductive we have $a^+\in\omega$.
+Let arbitrary $m,n\in\omega$. We have
+\begin{align*}
+(m\cdot n)\cdot a^+&=(m\cdot n)\cdot a+m\cdot n=m\cdot(n\cdot a)+m\cdot n\overset{(3)}{=}m\cdot(n\cdot a+n)\\
+&=m\cdot(n\cdot a^+)
+\end{align*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent Letting arbitrary $m,n,p\in\omega$, we have $p\in A$, where by definition the desired result follows.
+\end{proof}
+\noindent(next page)\newpage
+\begin{lemma}\label{n_property_lemma_3}
+\begin{equation*}
+\forall n\in\omega(0\cdot n=0)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Defining $A=\{n\in\omega\mid0\cdot n=0\}$, which exists by separation, we know $0=\emptyset\in\omega$ and $0\cdot0=0$ so $\emptyset=0\in A$. Letting arbitrary $a\in A$, we have $0\cdot a=0$. 
+Since $\omega$ is inductive $a^+\in\omega$. We have 
+\begin{equation*}
+0\cdot a^+=0\cdot a+0=0\cdot a=0
+\end{equation*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle it follows that $A=\omega$. Letting arbitrary $n\in\omega$, we have $n\in A$, and by definition the desired result follows.
+\end{proof}
+\begin{lemma}\label{n_property_lemma_4}
+\begin{equation*}
+\forall n\in\omega\forall m\in\omega(m^+\cdot n=m\cdot n+n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We define
+\begin{equation*}
+A=\{n\in\omega\mid\forall m\in\omega(m^+\cdot n=m\cdot n+n)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $m\in\omega$. We have
+\begin{equation*}
+m^+\cdot0=0=m\cdot0=m\cdot0+0
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall m\in\omega(m^+\cdot a=m\cdot a+a)$.
+Since $\omega$ is inductive we have $a^+\in\omega$. Let arbitrary $m\in\omega$. We have
+\begin{align*}
+m^+\cdot a^+&=m^+\cdot a+m^+=(m\cdot a+a)+m^+\overset{(1)}{=}m\cdot a+(a+m^+)\\
+&=m\cdot a+(a+m)^+\overset{(2)}{=}m\cdot a+(m+a)^+=m\cdot a+(m+a^+)\\
+&\overset{(1)}{=}(m\cdot a+m)+a^+=m\cdot a^++a^+
+\end{align*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle, $A=\omega$.\\
+\indent Let arbitrary $n,m\in\omega$. We have $n\in A$, where by definition the desired result follows.
+\end{proof}
+\noindent(next page)\newpage
+\begin{proof}(5)
+We want to show
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m\cdot n=n\cdot m)
+\end{equation*}
+We define
+\begin{equation*}
+A=\{m\in\omega\mid\forall n\in\omega(m\cdot n=n\cdot m)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Letting arbitrary $n\in\omega$ we have 
+\begin{equation*}
+0\cdot n\overset{\ref{n_property_lemma_3}}{=}0=n\cdot 0
+\end{equation*}
+So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall n\in\omega(a\cdot n=n\cdot a)$.
+Since $\omega$ is inductive we have $a^+\in\omega$. Let arbitrary $n\in\omega$. We have
+\begin{equation*}
+a^+\cdot n\overset{\ref{n_property_lemma_4}}{=}a\cdot n+n=n\cdot a+n=n\cdot a^+
+\end{equation*}
+So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent Let arbitrary $m,n\in\omega$. We have $m\in A$, where by definition the desired result follows.
+\end{proof}
+\newpage
+
+\subsection{Ordering}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
