@@ -2857,22 +2857,77 @@ So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
 \newpage
 
 \subsection{Ordering}
+\begin{definition}
+We define the relation $<$ as the set where
+\begin{equation*}
+\forall x(x\in<\leftrightarrow x\in\omega\times\omega\land\exists m\in\omega\exists n\in\omega(m\in n\land x=\langle m,n\rangle))
+\end{equation*}
+Where existence follows from separation.
+\end{definition}
+\begin{lemma}\label{n_order_1}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m<n\leftrightarrow m\in n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $m,n\in\omega$. First suppose $m<n$. It follows by definition that $m\in n$.
+Next suppose $m\in n$. It follows by definition that $\langle m,n\rangle\in<$, so $m<n$.
+\end{proof}
+\begin{lemma}\label{n_order_2}
+Any natural number is the set of all smaller natural numbers.
+\end{lemma}
+\begin{proof}
+We want to show
+\begin{equation*}
+\forall n\in\omega(\forall x(x\in n\leftrightarrow x\in\omega\land x<n))
+\end{equation*}
+Let arbitrary $n\in\omega$. Let $x$ be arbitrary. First suppose $x\in n$. We know $\omega$ is a transitive set, meaning $\forall a\in\omega(\forall x\in a(x\in\omega))$. 
+It then follows that $x\in\omega$. It then follows from lemma \ref{n_order_1} that $x<n$.
+Next suppose $x<n$ and $x\in\omega$. It follows from lemma \ref{n_order_1} that $x\in n$. We are done. Note that by extensionality, we have
+\begin{equation*}
+\forall n\in\omega(n=\{x\in\omega\mid x<n\})\qedhere
+\end{equation*}
+\end{proof}
+\begin{definition}
+We define the relation $\leq$ as the set where
+\begin{equation*}
+\forall x(x\in\leq\leftrightarrow x\in\omega\times\omega\land\exists m\in\omega\exists n\in\omega((m\in n\lor m=n)\land x=\langle m,n\rangle))
+\end{equation*}
+Where existence follows from separation.
+\end{definition}
+\begin{lemma}\label{n_order_3}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m\leq n\leftrightarrow(m\in n\lor m=n))
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $m,n\in\omega$. First suppose $m\leq n$. It follows by definition that $m\in n\lor m=n$. Next suppose $m\in n\lor m=n$. Then by definition $\langle m,n\rangle\in\leq$. So $m\leq n$.
+\end{proof}
+\begin{lemma}\label{n_order_4}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m\in n^+\leftrightarrow m\leq n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $m,n\in\omega$. First suppose $m\in n^+$. By definition $n^+=n\cup\{n\}$, so $m\in n$ or $m\in\{n\}$, where the latter implies $m=n$. So $m\in n\lor m=n$, which by lemma 
+\ref{n_order_3} implies $m\leq n$.\\
+\indent Next suppose $m\leq n$. By lemma \ref{n_order_3} we have $m\in n$ or $m=n$, where the latter implies $m\in\{n\}$. So $m\in n\cup\{n\}=n^+$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{theorem}
+$<$ is a transitive relation.
+\end{theorem}
+\begin{proof}
+We want to show
+\begin{equation*}
+\forall x\forall y\forall z(x<y\land y<z\to x<z)
+\end{equation*}
+Let $x,y,z$ be arbitrary and suppose $x<y$ and $y<z$. By definition we have $x,y,z\in\omega$, $x\in y$, and $y\in z$. Since every natural number is a transitive set, we have
+$x\in z$, which by lemma \ref{n_order_1} implies $x<z$.
+\end{proof}
+\begin{lemma}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+\end{lemma}
 
 
 
