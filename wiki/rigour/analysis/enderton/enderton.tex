@@ -2926,10 +2926,40 @@ Let $x,y,z$ be arbitrary and suppose $x<y$ and $y<z$. By definition we have $x,y
 $x\in z$, which by lemma \ref{n_order_1} implies $x<z$.
 \end{proof}
 \begin{lemma}
-
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m\in n\leftrightarrow m^+\in n^+)
+\end{equation*}
 \end{lemma}
+\begin{proof}
+Let arbitrary $m,n\in\omega$. First suppose $m^+\in n^+$. 
+Then by lemmas \ref{n_order_4} and \ref{n_order_3}, $m^+\leq n$ and then $m^+\in n\lor m^+=n$.
+Since $m^+=m\cup\{m\}$ and $m\in\{m\}$ we have $m\in m^+$. 
+In the case where $m^+\in n$ it follows by lemma \ref{n_order_1} and transitivity that $m\in n$.
+In the latter case where $m^+=n$ we also have $m\in n$.\\
+\indent For the other direction we define 
+\begin{equation*}
+A=\{a\in\omega\mid\forall b\in a(b^+\in a^+)\}
+\end{equation*}
+which exists by separation. We show $A$ is inductive.\\
+\indent We know $\emptyset\in\omega$. It is vacuously true that $\forall b\in\emptyset(b^+\in\emptyset^+)$, so $\emptyset\in A$.\\
+\indent Let arbitrary $a\in A$. Then $a\in\omega$ and $\forall b\in a(b^+\in a^+)$.
+Since $\omega$ is inductive $a^+\in\omega$. Let arbitrary $b\in a^+$. Since $a^+=a\cup\{a\}$ we have
+$b\in a$ or $b=a$. In the case where $b\in a$ it follows from the inductive hypothesis that 
+$b^+\in a^+$. We know $(a^+)^+=a^+\cup\{a^+\}$; it follows that $a^+\subseteq(a^+)^+$ so $b^+\in(a^+)^+$. 
+In the other case where $b=a$ we have $b^+=a^+$. We have $a^+\in a^+\cup\{a^+\}=(a^+)^+$, so 
+$b^+\in(a^+)^+$. So $a^+\in A$ and $A$ is inductive. By the induction principle 
+$A=\omega$.\\
+\indent We know $m,n\in\omega$. Suppose $m\in n$. We have $n\in A$ so by definition the desired result follows.
+\end{proof}
+\begin{lemma}
+\begin{equation*}
+\forall n\in\omega(n\notin n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
 
 
+\end{proof}
 
 
 
