@@ -2925,7 +2925,7 @@ We want to show
 Let $x,y,z$ be arbitrary and suppose $x<y$ and $y<z$. By definition we have $x,y,z\in\omega$, $x\in y$, and $y\in z$. Since every natural number is a transitive set, we have
 $x\in z$, which by lemma \ref{n_order_1} implies $x<z$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{n_order_5}
 \begin{equation*}
 \forall m\in\omega\forall n\in\omega(m\in n\leftrightarrow m^+\in n^+)
 \end{equation*}
@@ -2951,18 +2951,74 @@ $b^+\in(a^+)^+$. So $a^+\in A$ and $A$ is inductive. By the induction principle
 $A=\omega$.\\
 \indent We know $m,n\in\omega$. Suppose $m\in n$. We have $n\in A$ so by definition the desired result follows.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{n_order_6}
 \begin{equation*}
 \forall n\in\omega(n\notin n)
 \end{equation*}
 \end{lemma}
 \begin{proof}
-
-
+Define
+\begin{equation*}
+A=\{n\in\omega\mid n\notin n\}
+\end{equation*}
+which exists by separation.
+We show $A$ is inductive. We know $\emptyset\in\omega$. $\emptyset\in\emptyset$ is a contradiction so we have $\emptyset\notin\emptyset$. It follows that $\emptyset\in A$. 
+Letting arbitrary $a\in A$, it follows that $a\in\omega$ and $a\notin a$. Since $\omega$ is inductive we have $a^+\in\omega$.
+It follows from lemma \ref{n_order_5} that $a^+\notin a^+$. So $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent Let arbitrary $n\in\omega$. We have $n\in A$, where by definition the desired result follows.
 \end{proof}
-
-
-
+\noindent(next page)\newpage
+\begin{lemma}\label{n_order_7}
+\begin{equation*}
+\forall n\in\omega(n=\emptyset\lor\emptyset<n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Define 
+\begin{equation*}
+A=\{a\in\omega\mid a=\emptyset\lor\emptyset<a\}
+\end{equation*}
+which exists by separation. We show $A$ is inductive. We know $\emptyset\in\omega$.
+Since $\emptyset=\emptyset$, it follows that $\emptyset\in A$.\\
+\indent Let arbitrary $a\in A$. It follows that $a\in\omega$ and $a=\emptyset\lor\emptyset<a$.
+Since $\omega$ is inductive $a^+\in\omega$.
+In the case where $a=\emptyset$, since $\emptyset^+=\emptyset\cup\{\emptyset\}$ we have
+$\emptyset\in\emptyset^+$. Since $\emptyset^+=a^+$, $\emptyset\in a^+$. By lemma \ref{n_order_1}
+this implies $\emptyset<a^+$. In the latter case where $\emptyset<a$, we know $a\in a\cup\{a\}=a^+$. So by lemma \ref{n_order_1} we have $a<a^+$. 
+By transitivity we have $\emptyset<a^+$. So $a^+\in A$ and $A$ is inductive.
+By the induction principle $A=\omega$.\\
+\indent Let arbitrary $n\in\omega$. Then $n\in A$ and by definition the desired result follows.
+\end{proof}
+\begin{theorem}[Trichotomy]
+For natural numbers $m,n$, exactly one of $m<n$, $m=n$, or $n<m$ holds.
+\end{theorem}
+\begin{proof}
+We want to show
+\begin{align*}
+\forall x\in\omega\forall y\in\omega((&x<y\lor x=y\lor y<x)\land\\
+&\neg(x<y\land x=y)\land\neg(x<y\land y<x)\land\neg(x=y\land y<x))
+\end{align*}
+Let arbitrary $x,y\in\omega$. First we prove the latter three statements.
+For contradiction suppose $x<y\land x=y$. It follows by lemma \ref{n_order_1} that $x\in y$. So $x\in x$, contradicting lemma \ref{n_order_6}.
+Next suppose $x<y\land y<x$. By transitivity we have $x<x$, and by lemma \ref{n_order_1} $x\in x$, a contradiction, as before. Finally suppose $x=y\land y<x$. 
+It follows by lemma \ref{n_order_1} that $y\in x$. So $x\in x$, a contradiction.\\
+\indent Now for the first statement. We define
+\begin{equation*}
+A=\{b\in\omega\mid\forall a\in\omega(a<b\lor a=b\lor b<a)\}
+\end{equation*}
+which exists by separation. We show $A$ is inductive.\\
+\indent We know $\emptyset\in\omega$. Letting arbitrary $a\in\omega$, by lemma
+\ref{n_order_7} we have $a=\emptyset$ or $\emptyset<a$. In either case $\emptyset\in A$.\\
+\indent Next let arbitrary $b\in A$. Then $b\in\omega$ and $\forall a\in\omega(a<b\lor a=b\lor b<a)$.
+Since $\omega$ is inductive we have $b^+\in\omega$. Let arbitrary $a\in\omega$.
+Since $b^+=b\cup\{b\}$, we have $b\subseteq b^+$ and $b\in b^+$. By the inductive hypothesis we have three cases.
+In the first case $a<b$. Then by lemma \ref{n_order_1} $a\in b$. Since $b\subseteq b^+$ we have $a\in b^+$, by lemma \ref{n_order_1} this implies $a<b^+$. 
+In the second case $a=b$. Since $b\in b^+$ we then have $a\in b^+$. By lemma \ref{n_order_1} this implies $a<b^+$. In the last case $b<a$. By lemmas \ref{n_order_1}, \ref{n_order_5}, 
+\ref{n_order_4}, and \ref{n_order_3}, we have $b\in a$, $b^+\in a^+$, $b^+\leq a$ and 
+$b^+=a\lor b^+<a$. 
+In all three cases we have $a<b^+\lor a=b^+\lor b^+<a$. So $b^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent We know $x,y\in\omega$. So $y\in A$, and by definition the desired result follows.
+\end{proof}
 
 
 
