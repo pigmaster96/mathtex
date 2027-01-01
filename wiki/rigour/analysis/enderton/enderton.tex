@@ -3019,16 +3019,98 @@ $b^+=a\lor b^+<a$.
 In all three cases we have $a<b^+\lor a=b^+\lor b^+<a$. So $b^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
 \indent We know $x,y\in\omega$. So $y\in A$, and by definition the desired result follows.
 \end{proof}
-
-
-
-
-
-
-
-
-
-
+\noindent(next page)\newpage
+\begin{lemma}\label{n_order_8}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m<n\leftrightarrow m\subsetneq n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $m,n\in\omega$. First suppose $m<n$, which by lemma \ref{n_order_1} implies $m\in n$.
+Let arbitrary $x\in m$. Since $n$ is a transitive set we have $x\in n$, so $m\subseteq n$.
+Since $m<n$ by trichotomy we have $m\neq n$. So $m\subsetneq n$.\\
+\indent Next suppose $m\subsetneq n$. We then have $m\neq n$. Suppose for contradiction that $n<m$.
+Then by lemma \ref{n_order_1} $n\in m$, where since $m\subseteq n$, $n\in n$, 
+contradicting lemma \ref{n_order_6}. So by trichotomy we have $m<n$.
+\end{proof}
+\begin{lemma}\label{n_order_9}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega(m\leq n\leftrightarrow m\subseteq n)
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let arbitrary $m,n\in\omega$. First suppose $m\leq n$, which by lemma \ref{n_order_3} implies 
+$m\in n$ or $m=n$. In the former case by lemma \ref{n_order_1} we have $m<n$, which by 
+lemma \ref{n_order_8} implies $m\subseteq n$.
+In the latter case where $m=n$, this directly implies $m\subseteq n$.\\
+\indent Next suppose $m\subseteq n$. We have two cases. First suppose $m=n$. It directly follows from lemma \ref{n_order_3} that $m\leq n$. In the other case suppose $m\neq n$. Then $m\subsetneq n$,
+which, by lemma \ref{n_order_8}, implies $m<n$. By lemmas \ref{n_order_1} and \ref{n_order_3} we have $m\leq n$.
+\end{proof}
+\begin{theorem}\label{n_order_10}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(m<n\leftrightarrow m+p<n+p)
+\end{equation*}
+\end{theorem}
+\begin{proof}
+We define
+\begin{equation*}
+A=\{p\in\omega\mid\forall n\in\omega\forall m\in\omega(m<n\to m+p<n+p)\}
+\end{equation*}
+which exists by separation. We show that $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $m,n\in\omega$ and suppose $m<n$.
+We have $m+0=m<n=n+0$. So $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall m\in\omega\forall n\in\omega(m<n\to m+a<n+a)$.
+Since $\omega$ is inductive we have $a^+\in\omega$. Let arbitrary
+$n,m\in\omega$ and suppose $m<n$. By the inductive hypothesis $m+a<n+a$. 
+By lemmas \ref{n_order_1} and \ref{n_order_5} we have $(m+a)^+<(n+a)^+$. 
+So $m+a^+=(m+a)^+<(n+a)^+=n+a^+$. So $a^+\in A$ and $A$ is inductive. So by the induction principle $A=\omega$.\\
+\indent Let arbitrary $m,n,p\in\omega$. First suppose $m<n$. We have $p\in A$, and by definition the desired result follows.\\
+\indent Next suppose $m+p<n+p$. By lemma \ref{n_order_1} $m+p\in n+p$.
+Suppose for contradiction that $m=n$. Then $m+p\in m+p$, contradicting lemma \ref{n_order_6}.
+Suppose for contradiction that $n<m$. Proving the first direction was tantamount to showing
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(m<n\to m+p<n+p)
+\end{equation*}
+so it follows that $n+p<m+p$, contradicting trichotomy since $m+p<n+p$.
+By trichotomy we therefore have $m<n$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{theorem}\label{n_order_11}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(p\neq0\to(m<n\leftrightarrow m\cdot p<n\cdot p))
+\end{equation*}
+\end{theorem}
+\begin{proof}
+We define
+\begin{equation*}
+A=\{p\in\omega\mid\forall m\in\omega\forall n\in\omega(m<n\to m\cdot p^+<n\cdot p^+)\}
+\end{equation*}
+which exists by separation. We show $A$ is inductive.\\
+\indent We know $0=\emptyset\in\omega$. Let arbitrary $m,n\in\omega$ and suppose $m<n$. We have
+\begin{equation*}
+m\cdot0^+=m\cdot0+m=m<n=n\cdot0+n=n\cdot0^+
+\end{equation*}
+so $\emptyset=0\in A$.\\
+\indent Next let arbitrary $a\in A$. Then $a\in\omega$ and $\forall n\in\omega(m<n\to m\cdot a^+<n\cdot a^+)$.
+Since $\omega$ is inductive $a^+\in\omega$. Let arbitrary $m,n\in\omega$ and suppose $m<n$.
+Then we have $m\cdot a^+<n\cdot a^+$, and
+\begin{equation*}
+m\cdot(a^+)^+=m\cdot a^++m\overset{\ref{n_order_10}}{<}n\cdot a^++m\overset{\ref{n_order_10}}{<}
+n\cdot a^++n=n\cdot(a^+)^+
+\end{equation*}
+so $a^+\in A$ and $A$ is inductive. By the induction principle $A=\omega$.\\
+\indent Let arbitrary $m,n,p\in\omega$ and suppose $p\neq 0$.
+First suppose $m<n$. Since $p\neq 0$, by theorem \ref{successor} there exists $a\in\omega$ where $p=a^+$.
+We have $a\in A$, so by definition $m\cdot a^+<n\cdot a^+$.
+So $m\cdot p<n\cdot p$.\\
+\indent For the other direction suppose $m\cdot p<n\cdot p$. Proving the first direction was tantamount to showing
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(p\neq0\to(m<n\to m\cdot p<n\cdot p))
+\end{equation*}
+For contradiction suppose $m=n$. Then $m\cdot p<m\cdot p$, contradicting trichotomy.
+For contradiction suppose $n<m$. Then by the first direction we have $n\cdot p<m\cdot p$, again contradicting trichotomy.
+By trichotomy we therefore have $m<n$.
+\end{proof}
 
 
 
