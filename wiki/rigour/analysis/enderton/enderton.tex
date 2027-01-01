@@ -3111,17 +3111,74 @@ For contradiction suppose $m=n$. Then $m\cdot p<m\cdot p$, contradicting trichot
 For contradiction suppose $n<m$. Then by the first direction we have $n\cdot p<m\cdot p$, again contradicting trichotomy.
 By trichotomy we therefore have $m<n$.
 \end{proof}
+\begin{theorem}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(m+p=n+p\to m=n)
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Let arbitrary $m,n,p\in\omega$ and suppose $m+p=n+p$.
+Suppose for contradiction that $m<n$. Then by theorem \ref{n_order_10}, $m+p<n+p$. This contradicts trichotomy. 
+Suppose for contradiction that $n<m$. 
+Then by theorem \ref{n_order_10}, $n+p<m+p$. Again contradicting trichotomy. 
+By trichotomy we must have $m=n$.
+\end{proof}
+\noindent(next page)\newpage
+\begin{theorem}
+\begin{equation*}
+\forall m\in\omega\forall n\in\omega\forall p\in\omega(p\neq0\land m\cdot p=n\cdot p\to m=n)
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Let arbitrary $m,n,p\in\omega$. Suppose $p\neq0$ and $m\cdot p=n\cdot p$.
+Suppose for contradiction that $m<n$. Then by theorem \ref{n_order_11} $m\cdot p<n\cdot p$, contradicting trichotomy.
+Suppose for contradiction that $n<m$. Then by theorem \ref{n_order_11} $n\cdot p<m\cdot p$, again contradicting trichotomy. 
+By trichotomy we must have $m=n$.
+\end{proof}
+\newpage
+
+\subsection{Well ordering and Strong induction}
+\begin{theorem}[Well ordering of $\omega$]
+Let $A$ be a nonempty subset of $\omega$. Then there is some $m\in A$ such that $\forall n\in A(m\leq n)$.
+\end{theorem}
+\begin{proof}
+We want to show
+\begin{equation*}
+\forall A(A\subseteq\omega\land A\neq\emptyset\to\exists m\in A\forall n\in A(m\leq n))
+\end{equation*}
+Let $A$ be arbitrary. Suppose $A\subseteq\omega$ and $A\neq\emptyset$.
+Suppose for contradiction that the implication we are trying to prove were false. That is,
+$\neg\exists m\in A\forall n\in A(m\leq n)$. By trichotomy this is equivalent to
+\begin{equation*}
+\forall m\in A\exists n\in A(n<m)
+\end{equation*}
+We define 
+\begin{equation*}
+B=\{m\in\omega\mid\forall x\in\omega(x<m\to x\notin A)\}
+\end{equation*}
+which exists by separation, and show that $B$ is inductive.\\
+\indent We know $\emptyset\in\omega$. Letting $x\in\omega$ be arbitrary, since $x\notin\emptyset$, by lemma \ref{n_order_1} it is vacuously true that 
+$x<\emptyset\to x\notin A$. So $\emptyset\in B$.\\
+\indent Let arbitrary $b\in B$. Then $b\in\omega$ and $\forall x\in\omega(x<b\to x\notin A)$.
+Since $\omega$ is inductive we have $b^+\in\omega$. 
+Let arbitrary $x\in\omega$ and suppose $x<b^+$. By lemma \ref{n_order_1} $x\in b^+$ so $x\in b\lor x=b$. In the first case where $x\in b$, by lemma \ref{n_order_1} and the inductive hypothesis it 
+follows that $x\notin A$. 
+In the other case where $x=b$, suppose for contradiction that $b\in A$. 
+It then follows by the very first contradiction assumption that there exists $n\in A$ where $n<b$.
+Since $A\subseteq\omega$, $n\in\omega$; by the inductive hypothesis $n\notin A$, a contradiction.
+So $b\notin A$ and $x\notin A$.
+So $b^+\in B$ and $B$ is inductive. By the induction principle $B=\omega$.\\
+\indent Since $A\neq\emptyset$, there exists $a\in A$. By the first assumption there exists $n\in A$ such that $n<a$. Since $A\subseteq\omega$, $a,n\in\omega$. So $a\in B$, where by definition
+$n<a$ implies $n\notin A$, a contradiction. We are done.
+\end{proof}
+\begin{theorem}
+There is no function $f:\omega\to\omega$ such that $f(n^+)\in f(n)$ for every natural number $n$.
+\end{theorem}
+\begin{proof}
+We want to show
 
 
-
-
-
-
-
-
-
-
-
+\end{proof}
 
 
 
