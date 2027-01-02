@@ -40,3 +40,4 @@
 \contentsline {subsection}{\numberline {3.4.1}Properties}{76}{}%
 \contentsline {subsection}{\numberline {3.4.2}Ordering}{81}{}%
 \contentsline {subsection}{\numberline {3.4.3}Well ordering and Strong induction}{87}{}%
+\contentsline {chapter}{\numberline {4}Ordering and Ordinals}{89}{}%

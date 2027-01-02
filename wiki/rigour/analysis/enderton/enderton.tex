@@ -3171,18 +3171,54 @@ So $b^+\in B$ and $B$ is inductive. By the induction principle $B=\omega$.\\
 \indent Since $A\neq\emptyset$, there exists $a\in A$. By the first assumption there exists $n\in A$ such that $n<a$. Since $A\subseteq\omega$, $a,n\in\omega$. So $a\in B$, where by definition
 $n<a$ implies $n\notin A$, a contradiction. We are done.
 \end{proof}
+\noindent(next page)\newpage
 \begin{theorem}
-There is no function $f:\omega\to\omega$ such that $f(n^+)\in f(n)$ for every natural number $n$.
+There is no function $f:\omega\to\omega$ such that $f(n^+)<f(n)$ for every natural number $n$.
 \end{theorem}
 \begin{proof}
 We want to show
-
-
+\begin{equation*}
+\neg\exists f(f:\omega\to\omega\land\forall n\in\omega(f(n^+)<f(n)))
+\end{equation*}
+Suppose for contradiction that there exists $f:\omega\to\omega$ where $\forall n\in\omega(f(n^+)<f(n))$. We know $\emptyset\in\omega$ so since $f:\omega\to\omega$, 
+$\langle\emptyset,f(\emptyset)\rangle\in f$. So by definition ran$(f)$ is nonempty. We also have ran$(f)\subseteq\omega$ since $f:\omega\to\omega$. By the well ordering principle
+ran$(f)$ is well ordered.\\
+\indent We will show that well ordering of ran$(f)$ is contradicted. Let arbitrary $y\in\text{ran}(f)$.
+Then there exists $x$ where $y=f(x)$. Since $x\in\text{dom}(f)=\omega$ we have $x^+\in\omega$.
+Since $f:\omega\to\omega$, $f(x^+)\in\text{ran}(f)$ is defined where, by our initial assumption, 
+since $x\in\text{dom}(f)=\omega$, $f(x^+)<f(x)$. We have just shown
+\begin{equation*}
+\forall y\in\text{ran}(f)\exists y'\in\text{ran}(f)(y'<y)
+\end{equation*}
+which by trichotomy is equivalent to 
+\begin{equation*}
+\neg\exists y\in\text{ran}(f)\forall y'\in\text{ran}(f)(y\leq y')
+\end{equation*}
+contradicting the fact that ran$(f)$ is well ordered.
 \end{proof}
+\begin{theorem}[Strong Induction Principle]
+Let $A$ be a subset of $\omega$, and assume that for every $n\in\omega$, if every number less than $n$ is in $A$, then $n\in A$. That is
+\begin{equation*}
+\forall A([A\subseteq\omega\land\forall n\in\omega(\forall m\in\omega(m<n\to m\in A)\to n\in A)]\to A=\omega)
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Let $A$ be arbitrary. Suppose $A\subseteq\omega$ and 
+\begin{equation*}
+\forall n\in\omega(\forall m\in\omega(m<n\to m\in A)\to n\in A)
+\end{equation*}
+Suppose for contradiction that $A\neq\omega$.
+Then there exists $x\in\omega-A$, meaning it is nonempty. We have $\omega-A\subseteq\omega$ so by the well ordering principle there exists $n\in\omega-A$ where $\forall m\in\omega-A(n\leq m)$. 
+We show
+\begin{equation*}
+\forall m\in\omega(m<n\to m\in A)
+\end{equation*}
+Let arbitrary $m\in\omega$ and suppose $m<n$. Suppose for contradiction that $m\notin A$. Then $m\in\omega-A$ and $n\leq m$, which, by trichotomy, is a contradiction.\\
+\indent By the first assumption, since $n\in\omega$, $n\in A$. This contradicts $n\in\omega-A$.
+\end{proof}
+\newpage
 
-
-
-
+\chapter{Ordering and Ordinals}
 
 
 
